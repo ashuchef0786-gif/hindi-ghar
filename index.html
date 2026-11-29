@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilingual Home — Hindi at Home in 10 Minutes a Day</title>
+<meta name="description" content="A free 10-minute daily Hindi routine for Indian-diaspora kids aged 3-9 who understand Hindi but reply in English. 30 days of words, home missions, stories and grandparent calls. No signup.">
+<style>
+:root{--bg:#fff8ec;--card:#ffffff;--ink:#2b2118;--muted:#6b5a4a;--brand:#e85d04;--brand2:#f48c06;--green:#2a9d8f;--gold:#ffba08;--line:#f0ddc0;--soft:#fff1d6;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+a{color:#b44a02}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(255,248,236,.96);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--brand)}
+.nav a{margin-left:14px;text-decoration:none;font-weight:600;font-size:15px}
+.hero{padding:44px 0 28px;text-align:center}
+.badge{display:inline-block;background:var(--soft);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:16px 0 10px}
+.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:19px}
+.cta{display:inline-block;margin-top:22px;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;padding:15px 30px;border-radius:999px;font-size:18px;border:none;min-height:52px}
+.cta:hover{background:#c94e03}
+.btn{background:var(--brand);color:#fff;border:none;padding:12px 22px;border-radius:999px;font-weight:700;min-height:48px}
+.btn.secondary{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.green{background:var(--green)}
+.btn.small{padding:8px 16px;min-height:44px;font-size:15px}
+section{padding:30px 0}
+h2{font-size:clamp(24px,4vw,32px);margin:0 0 8px}
+.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin-top:0}
+.stepnum{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;margin-bottom:10px}
+.progresswrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
+.bar{height:16px;background:#f3e6cf;border-radius:999px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--brand2),var(--green));width:0%;transition:width .3s}
+.day{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.day.done{border-color:var(--green);background:#f4fbf9}
+.day h3{margin:0 0 4px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.word{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.word b{font-size:17px}
+.mission{background:#fdf6e9;border-left:4px solid var(--brand2);padding:10px 14px;border-radius:8px;margin:8px 0}
+.timer{text-align:center}
+.clock{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0}
+.phase{font-size:20px;font-weight:700;color:var(--brand)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.flash{perspective:600px;min-height:170px}
+.flashinner{position:relative;width:100%;height:100%;min-height:170px;transition:transform .4s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .flashinner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+.face.front{background:linear-gradient(135deg,#fff1d6,#ffe3ae);border:1px solid var(--line)}
+.face.back{background:var(--green);color:#fff;transform:rotateY(180deg)}
+.face .hindi{font-size:34px;font-weight:800}
+.face .roman{font-size:18px;color:var(--muted)}
+.face.back .roman{color:#dff5f1}
+input[type=number]{font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;width:150px;min-height:48px}
+.week{display:flex;gap:8px;align-items:flex-end;height:130px;margin-top:16px}
+.wday{flex:1;text-align:center}
+.wbar{background:var(--green);border-radius:8px 8px 0 0;min-height:4px;margin:0 auto;width:70%}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;padding:6px 0}
+.rhyme{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.rhyme .dev{font-size:19px;line-height:1.7}
+.rhyme .rom{color:var(--muted);font-size:15px;line-height:1.7}
+ol.missions li{margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);text-align:center}
+.notice{background:#fff;border:1px dashed var(--brand2);border-radius:12px;padding:14px 18px}
+.printonly{display:none}
+@media print{
+  header,.no-print,.cta,.btn,.chip,.timerbtns{display:none!important}
+  body{background:#fff;font-size:13px}
+  .printonly{display:block}
+  .day,.card,.rhyme{break-inside:avoid;border:1px solid #999}
+  section{padding:10px 0}
+  .flashinner{transform:none!important}
+  .face{position:static;backface-visibility:visible}
+  .face.back{background:#fff;color:#000;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="no-print"><div class="wrap nav">
+<div class="logo">Bilingual <span>Home</span></div>
+<nav aria-label="Main">
+<a href="#routine">30 Days</a><a href="#cards">Word Cards</a><a href="#timer">Timer</a><a href="#rhymes">Rhymes</a><a href="#faq">FAQ</a>
+</nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+<span class="badge">For ages 3–9 · Free · No signup</span>
+<h1>Your child understands Hindi.<br>Help them answer in Hindi too.</h1>
+<p>A gentle 10-minute daily routine for Indian families abroad — five words, one home mission, one story or grandparent moment. No classes, no pressure, no app to install.</p>
+<a class="cta" href="#routine">Start Day 1 →</a>
+<p style="margin-top:14px;font-size:15px">Made for parents. Progress stays on your device only.</p>
+</div>
+
+<section aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<p class="sub">Three small parts. Ten minutes. Every day.</p>
+<div class="grid">
+<div class="card"><div class="stepnum">1</div><h3>Words — 3 minutes</h3><p>Say today's 5 Hindi words together. Point, touch, repeat. Hearing you say them matters more than perfect pronunciation.</p></div>
+<div class="card"><div class="stepnum">2</div><h3>Home mission — 4 minutes</h3><p>Use the words in your kitchen or home — count spoons, name colours, find the red cup. Real life is the classroom.</p></div>
+<div class="card"><div class="stepnum">3</div><h3>Story or call — 3 minutes</h3><p>Tell a tiny story with today's words, or use them on a call with grandparents. Hindi becomes the language of love, not homework.</p></div>
+</div>
+</section>
+
+<section id="routine" aria-labelledby="routine-h">
+<h2 id="routine-h">Your 30-Day Routine</h2>
+<p class="sub">Do one day at a time. Miss a day? Just continue — no punishment, no streak guilt. Tap “Mark done” when you finish.</p>
+<div class="progresswrap">
+<strong id="progressText">0 of 30 days done</strong>
+<div class="bar" role="progressbar" aria-label="Routine progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBarWrap"><div id="progressBar"></div></div>
+<p id="streakText" style="margin:8px 0 0">Start with Day 1 whenever you are ready.</p>
+<button class="btn secondary small no-print" id="resetBtn" type="button">Reset progress</button>
+</div>
+<div id="days"></div>
+</section>
+
+<section id="timer" aria-labelledby="timer-h">
+<h2 id="timer-h">Daily 10-Minute Timer</h2>
+<p class="sub">Press start and follow the phases. The timer guides you so you don't have to watch the clock.</p>
+<div class="card timer">
+<div class="phase" id="phaseLabel">Ready when you are</div>
+<div class="clock" id="clock">10:00</div>
+<p id="phaseHint">Words (3 min) → Home mission (4 min) → Story / call (3 min)</p>
+<div class="timerbtns no-print">
+<button class="btn" id="timerStart" type="button">Start</button>
+<button class="btn secondary" id="timerPause" type="button">Pause</button>
+<button class="btn secondary" id="timerReset" type="button">Reset</button>
+</div>
+</div>
+</section>
+
+<section id="cards" aria-labelledby="cards-h">
+<h2 id="cards-h">Word Cards</h2>
+<p class="sub">Tap a card to flip it. Tap “Sunao 🔊” to hear the Hindi word if your device has a Hindi voice.</p>
+<div class="filters no-print" id="filters" role="group" aria-label="Card categories"></div>
+<button class="btn green small no-print" id="shuffleBtn" type="button">Shuffle cards</button>
+<p id="voiceMsg" role="status" style="min-height:24px"></p>
+<div class="grid" id="cardGrid" style="margin-top:14px"></div>
+</section>
+
+<section id="tracker" aria-labelledby="tracker-h">
+<h2 id="tracker-h">Hindi Minutes Tracker</h2>
+<p class="sub">Log how many minutes of Hindi your child heard or spoke today. Small minutes add up.</p>
+<div class="card">
+<label for="minsInput"><strong>Today's Hindi minutes</strong></label><br>
+<input type="number" id="minsInput" min="0" max="600" placeholder="e.g. 10">
+<button class="btn no-print" id="logBtn" type="button">Log minutes</button>
+<button class="btn secondary no-print" id="clearWeekBtn" type="button">Clear week</button>
+<div class="week" id="weekView" aria-label="Last 7 days"></div>
+<p id="weekTotal"></p>
+</div>
+</section>
+
+<section id="rhymes" aria-labelledby="rhymes-h">
+<h2 id="rhymes-h">Songs &amp; Rhymes</h2>
+<p class="sub">Short original rhymes written for this site. Sing them slowly, with actions.</p>
+<div class="grid" id="rhymeGrid"></div>
+</section>
+
+<section id="calls" aria-labelledby="calls-h">
+<h2 id="calls-h">Grandparent Call Missions</h2>
+<p class="sub">One mission per call. Grandparents love being the Hindi teachers.</p>
+<div class="card"><ol class="missions" id="missionList"></ol></div>
+</section>
+
+<section aria-labelledby="print-h">
+<h2 id="print-h">Printable Pack</h2>
+<p class="sub">Print the 30-day checklist and word cards for your fridge or a folder.</p>
+<button class="btn no-print" type="button" onclick="window.print()">Print checklist &amp; cards</button>
+<div class="printonly"><h3>Bilingual Home — 30-Day Checklist</h3><p>Tick each day when done. Words and missions are in the routine above.</p></div>
+</section>
+
+<section aria-labelledby="tips-h">
+<h2 id="tips-h">Parent Tips</h2>
+<div class="grid">
+<div class="card"><h3>One parent, one language (OPOL)</h3><p>If one parent speaks Hindi and the other English, each parent can stick mostly to their language. Children learn who speaks what — and both languages feel natural.</p></div>
+<div class="card"><h3>When your child replies in English</h3><p>Don't correct sharply. Repeat their sentence back in Hindi, warmly, and continue. “Haan, paani chahiye. Lo, paani.” Understanding comes first; speaking follows.</p></div>
+<div class="card"><h3>When they resist</h3><p>Make Hindi the language of fun things — cooking together, jokes, secrets, stories — not only instructions. Ten happy minutes beat an hour of forcing.</p></div>
+<div class="card"><h3>Weekend classes</h3><p>Classes help with reading and writing. This daily routine helps with speaking and listening at home. They work well together.</p></div>
+</div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+<h2 id="faq-h">Questions Parents Ask</h2>
+<details><summary>What if I am not fluent in Hindi myself?</summary><p>That's okay. Learn the 5 words with your child — the cards give Devanagari, Roman Hindi and English meaning. Children love learning together with a parent.</p></details>
+<details><summary>What if we miss days?</summary><p>Continue from the next day. Language grows with regular small contact, not perfect streaks. There is no fail state here.</p></details>
+<details><summary>Will two languages confuse my child?</summary><p>Children commonly learn to use different languages with different people and places. If you have concerns about your child's speech development, talk to your pediatrician or a speech professional.</p></details>
+<details><summary>Is my data collected?</summary><p>No. There is no signup and no account. Your progress and minutes are saved only in this browser on your device (localStorage). Nothing is sent anywhere. Clearing browser data removes it.</p></details>
+<details><summary>Will Tamil, Telugu or Gujarati packs come?</summary><p>They are planned for later, one language at a time, so each pack is done properly. Hindi is first.</p></details>
+</section>
+
+<div class="notice"><strong>Privacy note:</strong> Bilingual Home collects no personal data. No accounts, no tracking of your child, no ads. Everything you mark done stays on your own device.</div>
+</main>
+
+<footer><div class="wrap">
+<p><strong>Bilingual Home</strong> — Hindi at home, 10 minutes a day.</p>
+<p>Free forever · Made with care by SuperMindFuture Labs</p>
+</div></footer>
+
+<script>
+"use strict";
+var DAYS=[
+{t:"Namaste! Greetings",w:[["नमस्ते","namaste","hello"],["शुक्रिया","shukriya","thank you"],["कैसे हो?","kaise ho?","how are you?"],["मैं ठीक हूँ","main theek hoon","I am fine"],["फिर मिलेंगे","phir milenge","see you again"]],m:"Greet everyone at home in Hindi this morning — at the door, at breakfast, everywhere.",c:"Call grandparents and start with “Namaste! Kaise ho?”",s:"Tell a 1-minute story about a friendly parrot who says namaste to everyone."},
+{t:"My Family",w:[["मम्मी","mummy","mother"],["पापा","papa","father"],["दादी","dadi","grandmother (father's mother)"],["दादा","dada","grandfather (father's father)"],["भाई / बहन","bhai / behen","brother / sister"]],m:"Point to family photos and name each person in Hindi.",c:"Ask Dadi/Dada: “Aap kaise ho?” and listen to the answer together.",s:"Story: a little bear introduces his whole family."},
+{t:"Kitchen Things",w:[["चम्मच","chammach","spoon"],["गिलास","gilaas","glass"],["थाली","thaali","plate"],["पानी","paani","water"],["दूध","doodh","milk"]],m:"In the kitchen, find and name: spoon, glass, plate, water, milk.",c:"Tell grandparents one thing you ate today, in Hindi.",s:"Story: the spoon and glass go on a picnic."},
+{t:"Fruits",w:[["आम","aam","mango"],["केला","kela","banana"],["सेब","seb","apple"],["अंगूर","angoor","grapes"],["संतरा","santra","orange"]],m:"At snack time, name the fruit in Hindi before eating it.",c:"Ask grandparents: “Aapko kaunsa phal pasand hai?” (Which fruit do you like?)",s:"Story: five fruits have a race."},
+{t:"Colours",w:[["लाल","laal","red"],["हरा","hara","green"],["पीला","peela","yellow"],["नीला","neela","blue"],["गुलाबी","gulaabi","pink"]],m:"Find one thing of each colour at home and say its colour in Hindi.",c:"Show grandparents something red on the call and say “ye laal hai.”",s:"Story: a rainbow loses its colours and finds them at home."},
+{t:"Numbers 1 to 5",w:[["एक","ek","one"],["दो","do","two"],["तीन","teen","three"],["चार","chaar","four"],["पाँच","paanch","five"]],m:"Count spoons, fingers and steps in Hindi up to five.",c:"Count to five for grandparents, slowly, with fingers.",s:"Story: five little birds sit on a branch."},
+{t:"Rooms at Home",w:[["रसोई","rasoi","kitchen"],["कमरा","kamra","room"],["दरवाज़ा","darwaaza","door"],["खिड़की","khidki","window"],["बिस्तर","bistar","bed"]],m:"Walk through your home and name each place in Hindi.",c:"Show grandparents your room on a video call: “ye mera kamra hai.”",s:"Story: a mouse explores a big house."},
+{t:"My Body",w:[["हाथ","haath","hand"],["पैर","pair","foot / leg"],["आँख","aankh","eye"],["नाक","naak","nose"],["कान","kaan","ear"]],m:"Touch and name: hand, foot, eye, nose, ear. Make it a game — faster each time!",c:"Play “show me your naak” with grandparents on the call.",s:"Story: hands and feet learn to dance."},
+{t:"Feelings",w:[["खुश","khush","happy"],["उदास","udaas","sad"],["थका हुआ","thaka hua","tired"],["भूखा","bhookha","hungry"],["प्यासा","pyaasa","thirsty"]],m:"Ask each other: “Tum khush ho?” and answer with a face and the Hindi word.",c:"Tell grandparents one feeling today: “Main khush hoon.”",s:"Story: a cloud feels sad, then happy after rain."},
+{t:"Everyday Verbs 1",w:[["आओ","aao","come"],["जाओ","jaao","go"],["बैठो","baitho","sit"],["खाओ","khao","eat"],["पियो","piyo","drink"]],m:"Play Simon-Says in Hindi: aao, baitho, khao (pretend), piyo (pretend).",c:"Teach grandparents the game — they give one Hindi command.",s:"Story: a rabbit learns to come when called."},
+{t:"Weather",w:[["बारिश","baarish","rain"],["धूप","dhoop","sunshine"],["हवा","hawa","wind / air"],["बादल","baadal","cloud"],["ठंडा","thanda","cold"]],m:"Look out of the window and describe today's weather in Hindi.",c:"Ask grandparents about their weather: “Wahan baarish hai?”",s:"Story: a cloud and the sun become friends."},
+{t:"Animals",w:[["कुत्ता","kutta","dog"],["बिल्ली","billi","cat"],["चिड़िया","chidiya","bird"],["गाय","gaay","cow"],["हाथी","haathi","elephant"]],m:"Make each animal's sound and say its Hindi name.",c:"Ask grandparents to name one animal in Hindi for you.",s:"Story: a cat and a bird share a tree."},
+{t:"Clothes",w:[["कमीज़","kameez","shirt"],["पैंट","pant","pants"],["जूते","joote","shoes"],["टोपी","topi","cap / hat"],["मोज़े","moze","socks"]],m:"While getting dressed, name each item in Hindi.",c:"Show grandparents your shoes: “ye mere joote hain.”",s:"Story: a cap goes looking for its owner."},
+{t:"School Things",w:[["किताब","kitaab","book"],["कलम","kalam","pen"],["बैग","bag","bag"],["कुर्सी","kursi","chair"],["मेज़","mez","table"]],m:"Pack the school bag together, naming each thing in Hindi.",c:"Tell grandparents one thing in your bag, in Hindi.",s:"Story: a book and a pen go to school."},
+{t:"Kitchen Actions",w:[["धोओ","dho-o","wash"],["काटो","kaato","cut"],["मिलाओ","milaao","mix"],["पकाओ","pakaao","cook"],["चखो","chakho","taste"]],m:"Help wash vegetables or mix a salad, saying each action in Hindi.",c:"Tell grandparents what you helped cook today.",s:"Story: a little chef tastes and smiles."},
+{t:"Vegetables",w:[["आलू","aaloo","potato"],["टमाटर","tamatar","tomato"],["गाजर","gaajar","carrot"],["मटर","matar","peas"],["प्याज़","pyaaz","onion"]],m:"Name the vegetables in today's food, in Hindi.",c:"Ask grandparents: “Aapko kaunsi sabzi pasand hai?”",s:"Story: vegetables hold a party in the kitchen."},
+{t:"Numbers 6 to 10",w:[["छह","chhah","six"],["सात","saat","seven"],["आठ","aath","eight"],["नौ","nau","nine"],["दस","das","ten"]],m:"Count toys or books from six to ten in Hindi.",c:"Count from one to ten for grandparents, all the way!",s:"Story: ten stars twinkle in the sky."},
+{t:"Morning Time",w:[["उठो","utho","wake up / get up"],["नहाओ","nahaao","bathe"],["खाना खाओ","khaana khao","eat food"],["तैयार हो जाओ","taiyaar ho jao","get ready"],["चलो","chalo","let's go"]],m:"Use these five phrases in tomorrow's morning routine.",c:"Tell grandparents: “Main taiyaar ho gaya / ho gayi.”",s:"Story: the sun wakes up a sleepy village."},
+{t:"Polite Words",w:[["कृपया","kripya","please"],["माफ़ कीजिए","maaf kijiye","sorry / excuse me"],["धन्यवाद","dhanyavaad","thank you"],["कोई बात नहीं","koi baat nahi","no problem"],["बहुत अच्छा","bahut accha","very good"]],m:"Use “kripya” and “dhanyavaad” three times today.",c:"Say “dhanyavaad” to grandparents for something kind.",s:"Story: polite words open a magic door."},
+{t:"Toys and Play",w:[["गेंद","gend","ball"],["गुड़िया","gudiya","doll"],["गाड़ी","gaadi","car / vehicle"],["खेलो","khelo","play"],["दौड़ो","daudo","run"]],m:"Play with a ball or toy and name the play words in Hindi.",c:"Show grandparents your favourite toy and name it.",s:"Story: a ball rolls through the whole house."},
+{t:"Nature",w:[["पेड़","ped","tree"],["फूल","phool","flower"],["पत्ता","patta","leaf"],["नदी","nadi","river"],["पहाड़","pahaad","mountain"]],m:"On a walk or from the window, spot a tree, flower and leaf in Hindi.",c:"Ask grandparents about a tree near their home.",s:"Story: a leaf travels down a river."},
+{t:"Going Places",w:[["घर","ghar","home"],["बाज़ार","baazaar","market"],["स्कूल","school","school"],["पार्क","park","park"],["रास्ता","raasta","road / way"]],m:"On your next outing, name where you are going in Hindi.",c:"Tell grandparents where you went today.",s:"Story: a little car finds its way home."},
+{t:"Big and Small",w:[["बड़ा","bada","big"],["छोटा","chhota","small"],["गर्म","garam","hot"],["ठंडा","thanda","cold"],["तेज़","tez","fast"]],m:"Find a big and a small thing, a hot and cold thing — name each pair.",c:"Show grandparents something bada and something chhota.",s:"Story: a big elephant and a small mouse."},
+{t:"Everyday Verbs 2",w:[["देखो","dekho","look"],["सुनो","suno","listen"],["बोलो","bolo","speak"],["पढ़ो","padho","read"],["लिखो","likho","write"]],m:"Read one page together — dekho, suno, bolo, padho.",c:"Read one Hindi word aloud for grandparents.",s:"Story: a parrot learns to listen and speak."},
+{t:"At the Table",w:[["भूख लगी है","bhookh lagi hai","I am hungry"],["प्यास लगी है","pyaas lagi hai","I am thirsty"],["और चाहिए","aur chahiye","I want more"],["बस, हो गया","bas, ho gaya","that's enough"],["स्वादिष्ट","svaadisht","tasty"]],m:"Use two table phrases at your next meal.",c:"Tell grandparents: “Khana svaadisht tha!” (The food was tasty!)",s:"Story: a family shares a delicious meal."},
+{t:"Shapes",w:[["गोल","gol","round / circle"],["चौकोर","chaukor","square"],["लंबा","lamba","long"],["छोटा","chhota","small"],["बड़ा","bada","big"]],m:"Draw a circle and a square; find round and square things at home.",c:"Draw a gol shape and show grandparents.",s:"Story: round and square friends build a house."},
+{t:"Days and Time",w:[["आज","aaj","today"],["कल","kal","tomorrow / yesterday"],["सुबह","subah","morning"],["शाम","shaam","evening"],["रात","raat","night"]],m:"Say one sentence about today: “Aaj subah…” (This morning…).",c:"Ask grandparents: “Aaj aapne kya kiya?” (What did you do today?)",s:"Story: morning, evening and night take turns."},
+{t:"Grandparents Day",w:[["दादी माँ","dadi maa","grandmother"],["दादा जी","dada ji","grandfather"],["कहानी","kahaani","story"],["प्यार","pyaar","love"],["याद आती है","yaad aati hai","I miss you"]],m:"Draw a picture for grandparents and label it in Hindi.",c:"Say on the call: “Aapki yaad aati hai. Ek kahaani sunaiye.” (I miss you. Please tell a story.)",s:"Story: grandparents tell the best stories of all."},
+{t:"Story Day",w:[["एक था","ek tha","once there was"],["फिर","phir","then"],["अचानक","achaanak","suddenly"],["आख़िर में","aakhir mein","in the end"],["ख़त्म","khatm","finished / the end"]],m:"Make a 4-sentence story together using these story words.",c:"Tell your story to grandparents on the call.",s:"Today you are the storyteller — any story you like!"},
+{t:"Celebration & Review",w:[["बधाई हो","badhaai ho","congratulations"],["मैं कर सकता हूँ","main kar sakta hoon","I can do it (boy)"],["मैं कर सकती हूँ","main kar sakti hoon","I can do it (girl)"],["बहुत बढ़िया","bahut badhiya","excellent"],["हमने कर लिया","hamne kar liya","we did it"]],m:"Pick your 5 favourite words from the month and say them proudly.",c:"Celebrate with grandparents: “Hamne kar liya!”",s:"Story: tell the story of your Hindi month — what was your favourite day?"}
+];
+var CARDS={
+"Kitchen":[["चम्मच","chammach","spoon"],["गिलास","gilaas","glass"],["थाली","thaali","plate"],["कटोरी","katori","bowl"],["पानी","paani","water"],["दूध","doodh","milk"],["चाय","chaai","tea"],["चीनी","cheeni","sugar"],["नमक","namak","salt"],["रसोई","rasoi","kitchen"],["चूल्हा","choolha","stove"],["फ्रिज","fridge","fridge"]],
+"Home":[["घर","ghar","home"],["कमरा","kamra","room"],["दरवाज़ा","darwaaza","door"],["खिड़की","khidki","window"],["बिस्तर","bistar","bed"],["कुर्सी","kursi","chair"],["मेज़","mez","table"],["पंखा","pankha","fan"],["दीवार","deewaar","wall"],["छत","chhat","roof / ceiling"],["सीढ़ी","seedhi","stairs"],["बगीचा","bageecha","garden"]],
+"Family":[["मम्मी","mummy","mother"],["पापा","papa","father"],["दादी","dadi","grandmother"],["दादा","dada","grandfather"],["भाई","bhai","brother"],["बहन","behen","sister"],["बच्चा","bachcha","child / baby"],["परिवार","parivaar","family"],["मामा","mama","uncle (mother's brother)"],["मौसी","mausi","aunt (mother's sister)"]],
+"Food":[["आम","aam","mango"],["केला","kela","banana"],["सेब","seb","apple"],["रोटी","roti","flatbread"],["चावल","chaawal","rice"],["दाल","daal","lentils"],["आलू","aaloo","potato"],["टमाटर","tamatar","tomato"],["दही","dahi","yogurt"],["मक्खन","makkhan","butter"],["अंडा","anda","egg"],["खाना","khaana","food"]],
+"Feelings":[["खुश","khush","happy"],["उदास","udaas","sad"],["गुस्सा","gussa","angry"],["थका हुआ","thaka hua","tired"],["भूखा","bhookha","hungry"],["प्यासा","pyaasa","thirsty"],["डरा हुआ","dara hua","scared"],["उत्साहित","utsaahit","excited"],["शांत","shaant","calm"],["प्यार","pyaar","love"]],
+"Daily Verbs":[["आओ","aao","come"],["जाओ","jaao","go"],["बैठो","baitho","sit"],["खाओ","khao","eat"],["पियो","piyo","drink"],["देखो","dekho","look"],["सुनो","suno","listen"],["बोलो","bolo","speak"],["खेलो","khelo","play"],["दौड़ो","daudo","run"],["पढ़ो","padho","read"],["सोओ","so-o","sleep"]]
+};
+var RHYMES=[
+{t:"Mummy ki Rasoi (Mummy's Kitchen)",d:"मम्मी की रसोई में ख़ुशबू आई,\nगरम रोटी थाली में आई।\nचम्मच बोला, गिलास बोला,\nखाना खाओ, सबने बोला!",r:"Mummy ki rasoi mein khushboo aayi,\ngaram roti thaali mein aayi.\nChammach bola, gilaas bola,\nkhaana khao, sabne bola!"},
+{t:"Dadi ki Kahaani (Grandma's Story)",d:"दादी बैठी कुर्सी पर,\nकहानी सुनाई प्यार से।\nएक था राजा, एक थी रानी,\nख़त्म हुई मीठी कहानी।",r:"Dadi baithi kursi par,\nkahaani sunaayi pyaar se.\nEk tha raja, ek thi rani,\nkhatm hui meethi kahaani."},
+{t:"Baarish Aayi (The Rain Came)",d:"बारिश आई, बादल छाए,\nबच्चे नाचे, गीत गाए।\nटिप टिप बूँदें गिरीं ज़मीन पर,\nहरा भरा हुआ बगीचा घर।",r:"Baarish aayi, baadal chhaaye,\nbachche naache, geet gaaye.\nTip tip boondein giri zameen par,\nhara bhara hua bageecha ghar."},
+{t:"Chidiya Udi (The Bird Flew)",d:"चिड़िया उड़ी आसमान में,\nपंख फैलाए हवा में।\nदाना खाया, पानी पिया,\nफिर लौटी अपने घर में।",r:"Chidiya udi aasmaan mein,\npankh phailaaye hawa mein.\nDaana khaaya, paani piya,\nphir lauti apne ghar mein."},
+{t:"Haath Dho, Khaana Khao (Wash Hands, Eat Food)",d:"हाथ धोओ, साबुन लगाओ,\nफिर बैठकर खाना खाओ।\nदाल, रोटी, सब्ज़ी खाओ,\nखुश रहो और मुस्कराओ।",r:"Haath dho-o, saabun lagaao,\nphir baithkar khaana khao.\nDaal, roti, sabzi khao,\nkhush raho aur muskaraao."}
+];
+var MISSIONS=["Say “Namaste! Kaise ho?” and wait for the answer.","Count from ek to das with fingers.","Show one red thing and say “ye laal hai.”","Name three kitchen things in Hindi.","Tell grandparents one thing you ate today, in Hindi.","Ask: “Aapko kaunsa phal pasand hai?”","Teach grandparents one English word — then learn one Hindi word back.","Show your room: “ye mera kamra hai.”","Ask for a story: “Ek kahaani sunaiye.”","Say “Aapki yaad aati hai” and blow a kiss."];
+
+function $(id){return document.getElementById(id)}
+function loadDone(){try{return JSON.parse(localStorage.getItem("bh_done")||"[]")}catch(e){return[]}}
+function saveDone(a){localStorage.setItem("bh_done",JSON.stringify(a))}
+function renderDays(){
+  var done=loadDone(),html="";
+  DAYS.forEach(function(d,i){
+    var n=i+1,isDone=done.indexOf(n)>=0;
+    html+='<article class="day'+(isDone?" done":"")+'"><h3>Day '+n+': '+d.t+'</h3><div class="words">';
+    d.w.forEach(function(w){html+='<span class="word"><b>'+w[0]+'</b> · '+w[1]+' · '+w[2]+'</span>'});
+    html+='</div><div class="mission"><strong>Home mission:</strong> '+d.m+'</div>';
+    html+='<div class="mission"><strong>Grandparent call:</strong> '+d.c+'</div>';
+    html+='<p><strong>Story prompt:</strong> '+d.s+'</p>';
+    html+='<button class="btn small no-print" type="button" data-day="'+n+'">'+(isDone?"Done ✓ (tap to undo)":"Mark Day "+n+" done")+'</button></article>';
+  });
+  $("days").innerHTML=html;
+  var count=done.length;
+  $("progressText").textContent=count+" of 30 days done";
+  $("progressBar").style.width=(count/30*100)+"%";
+  $("progressBarWrap").setAttribute("aria-valuenow",count);
+  var streak=0;for(var k=30;k>=1;k--){if(done.indexOf(k)>=0){streak++;}else if(streak>0){break;}}
+  $("streakText").textContent=count===0?"Start with Day 1 whenever you are ready.":(count===30?"All 30 days done — bahut badhiya! Repeat your favourite days anytime.":count+" day(s) done. Keep going at your own pace — missing a day is fine.");
+  var btns=document.querySelectorAll("[data-day]");
+  btns.forEach(function(b){b.addEventListener("click",function(){var n=parseInt(b.getAttribute("data-day"),10);var d=loadDone();var ix=d.indexOf(n);if(ix>=0){d.splice(ix,1)}else{d.push(n)}saveDone(d);renderDays();})});
+}
+$("resetBtn").addEventListener("click",function(){if(confirm("Reset all 30-day progress on this device?")){localStorage.removeItem("bh_done");renderDays();}});
+
+/* Timer */
+var total=600,left=600,timerId=null;
+function fmt(s){var m=Math.floor(s/60),ss=s%60;return m+":"+(ss<10?"0":"")+ss}
+function phaseFor(elapsed){if(elapsed<180)return["Words time — say today's 5 words","Point, touch, repeat each word together."];if(elapsed<420)return["Home mission time","Use the words in your kitchen or home."];return["Story / call time","Tell a tiny story, or use the words with grandparents."]}
+function drawTimer(){$("clock").textContent=fmt(left);var el=total-left;if(left===total){$("phaseLabel").textContent="Ready when you are";$("phaseHint").textContent="Words (3 min) → Home mission (4 min) → Story / call (3 min)";return}if(left<=0){$("phaseLabel").textContent="Ho gaya! Well done 🎉";$("phaseHint").textContent="Mark today done in the routine above.";return}var p=phaseFor(el);$("phaseLabel").textContent=p[0];$("phaseHint").textContent=p[1]}
+$("timerStart").addEventListener("click",function(){if(timerId)return;timerId=setInterval(function(){if(left>0){left--;drawTimer()}if(left<=0){clearInterval(timerId);timerId=null;drawTimer()}},1000)});
+$("timerPause").addEventListener("click",function(){if(timerId){clearInterval(timerId);timerId=null}});
+$("timerReset").addEventListener("click",function(){if(timerId){clearInterval(timerId);timerId=null}left=total;drawTimer()});
+drawTimer();
+
+/* Word cards */
+var currentCat="Kitchen",currentCards=[];
+function speakHindi(text){
+  var msg=$("voiceMsg");
+  if(!("speechSynthesis" in window)){msg.textContent="Sorry — speech is not available in this browser. Please read the Roman Hindi aloud together.";return}
+  var voices=speechSynthesis.getVoices()||[];
+  var hi=voices.filter(function(v){return (v.lang||"").toLowerCase().indexOf("hi")===0})[0];
+  var u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=0.85;
+  if(hi){u.voice=hi;msg.textContent=""}else{msg.textContent="No Hindi voice found on this device — playing with the default voice. The Roman Hindi spelling will still help you say it."}
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function renderFilters(){
+  var html="";Object.keys(CARDS).forEach(function(c){html+='<button class="chip'+(c===currentCat?" active":"")+'" type="button" data-cat="'+c+'">'+c+'</button>'});
+  $("filters").innerHTML=html;
+  document.querySelectorAll("[data-cat]").forEach(function(b){b.addEventListener("click",function(){currentCat=b.getAttribute("data-cat");currentCards=CARDS[currentCat].slice();renderFilters();renderCards()})});
+}
+function renderCards(){
+  var html="";
+  currentCards.forEach(function(w,i){
+    html+='<div class="flash" id="flash'+i+'"><div class="flashinner" role="button" tabindex="0" aria-label="Flip card '+w[2]+'" data-flip="'+i+'">'
+    +'<div class="face front"><div class="hindi">'+w[0]+'</div><div class="roman">'+w[1]+'</div><div>Tap to flip</div></div>'
+    +'<div class="face back"><div class="hindi" style="font-size:26px">'+w[2]+'</div><div class="roman">'+w[0]+' · '+w[1]+'</div></div>'
+    +'</div></div><button class="btn small green no-print" type="button" data-say="'+w[0]+'" style="margin:-6px 0 10px">Sunao 🔊</button>';
+  });
+  $("cardGrid").innerHTML=html;
+  document.querySelectorAll("[data-flip]").forEach(function(el){
+    function flip(){el.parentElement.classList.toggle("flipped")}
+    el.addEventListener("click",flip);
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
+  });
+  document.querySelectorAll("[data-say]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();speakHindi(b.getAttribute("data-say"))})});
+}
+$("shuffleBtn").addEventListener("click",function(){for(var i=currentCards.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=currentCards[i];currentCards[i]=currentCards[j];currentCards[j]=t}renderCards()});
+if("speechSynthesis" in window){speechSynthesis.getVoices()}
+currentCards=CARDS[currentCat].slice();renderFilters();renderCards();
+
+/* Tracker */
+function todayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function loadMins(){try{return JSON.parse(localStorage.getItem("bh_minutes")||"{}")}catch(e){return{}}}
+function renderWeek(){
+  var mins=loadMins(),html="",totalM=0,max=10,days=[];
+  for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=todayKey(d);var v=mins[k]||0;days.push({d:d,v:v});totalM+=v;if(v>max)max=v}
+  days.forEach(function(x){var h=Math.round(x.v/max*90);var label=x.d.toLocaleDateString(undefined,{weekday:"short"});html+='<div class="wday"><div>'+x.v+'m</div><div class="wbar" style="height:'+h+'px"></div><div>'+label+'</div></div>'});
+  $("weekView").innerHTML=html;
+  $("weekTotal").textContent="Total this week: "+totalM+" minutes of Hindi. Every minute counts.";
+}
+$("logBtn").addEventListener("click",function(){var v=parseInt($("minsInput").value,10);if(isNaN(v)||v<0){alert("Please enter minutes, for example 10.");return}var mins=loadMins();mins[todayKey(new Date())]=v;localStorage.setItem("bh_minutes",JSON.stringify(mins));renderWeek()});
+$("clearWeekBtn").addEventListener("click",function(){if(confirm("Clear this week's logged minutes on this device?")){var mins=loadMins();for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);delete mins[todayKey(d)]}localStorage.setItem("bh_minutes",JSON.stringify(mins));renderWeek()}});
+renderWeek();
+
+/* Rhymes + missions */
+var rh="";RHYMES.forEach(function(r){rh+='<div class="rhyme"><h3>'+r.t+'</h3><p class="dev">'+r.d.replace(/\n/g,"<br>")+'</p><p class="rom">'+r.r.replace(/\n/g,"<br>")+'</p></div>'});
+$("rhymeGrid").innerHTML=rh;
+var mh="";MISSIONS.forEach(function(m){mh+="<li>"+m+"</li>"});$("missionList").innerHTML=mh;
+
+renderDays();
+</script>
+</body>
+</html>
