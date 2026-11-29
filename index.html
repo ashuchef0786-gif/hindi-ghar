@@ -3,81 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>Bilingual Home — Hindi at Home in 10 Minutes a Day</title>
-<meta name="description" content="A free 10-minute daily Hindi routine for Indian-diaspora kids aged 3-9 who understand Hindi but reply in English. 30 days of words, home missions, stories and grandparent calls. No signup.">
+<meta name="description" content="A free, fun 10-minute daily Hindi routine for Indian-diaspora kids aged 3-9 who understand Hindi but reply in English. 30 days, games, stars, badges, stories and grandparent calls. No signup.">
 <style>
-:root{--bg:#fff8ec;--card:#ffffff;--ink:#2b2118;--muted:#6b5a4a;--brand:#e85d04;--brand2:#f48c06;--green:#2a9d8f;--gold:#ffba08;--line:#f0ddc0;--soft:#fff1d6;--radius:16px}
+:root{color-scheme:light;--bg:#fff6e5;--card:#ffffff;--ink:#2b2118;--muted:#6b5a4a;--brand:#e85d04;--brand2:#f48c06;--green:#1f8a70;--green-d:#146c56;--gold:#ffb703;--pink:#ff6b9d;--purple:#7b5ea7;--blue:#3a86ff;--line:#f0ddc0;--soft:#fff1d6;--radius:22px;--shadow:0 10px 30px rgba(180,100,20,.14)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",Arial,sans-serif;background:linear-gradient(180deg,#fff6e5,#fffaf0 40%,#fff6e5);color:var(--ink);line-height:1.55;font-size:17px}
 a{color:#b44a02}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;background:rgba(255,248,236,.96);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px}.logo span{color:var(--brand)}
-.nav a{margin-left:14px;text-decoration:none;font-weight:600;font-size:15px}
-.hero{padding:44px 0 28px;text-align:center}
-.badge{display:inline-block;background:var(--soft);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700}
-.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:16px 0 10px}
-.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:19px}
-.cta{display:inline-block;margin-top:22px;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;padding:15px 30px;border-radius:999px;font-size:18px;border:none;min-height:52px}
-.cta:hover{background:#c94e03}
-.btn{background:var(--brand);color:#fff;border:none;padding:12px 22px;border-radius:999px;font-weight:700;min-height:48px}
-.btn.secondary{background:#fff;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(255,248,236,.97);border-bottom:2px solid var(--line);z-index:30;box-shadow:0 4px 18px rgba(180,100,20,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;flex-wrap:wrap}
+.logo{font-weight:900;font-size:21px}.logo span{color:var(--brand)}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.nav a{margin-left:10px;text-decoration:none;font-weight:700;font-size:15px;color:#8a3d02;padding:6px 4px}
+.starpill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ffe9a8,#ffd166);border:2px solid #f0b429;color:#5b3a00;font-weight:900;border-radius:999px;padding:7px 14px;font-size:15px;box-shadow:var(--shadow)}
+.starpill .star{color:#e85d04;font-size:19px}
+.mutebtn{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800;min-height:40px;color:var(--ink)}
+.hero{position:relative;overflow:hidden;border-radius:0 0 34px 34px;background:linear-gradient(135deg,#ff9e00,#ff6b35 45%,#ff6b9d);color:#fff;padding:44px 0 40px;text-align:center;margin:0 -18px 8px}
+.hero .inner{position:relative;z-index:2;padding:0 18px}
+.bubble{position:absolute;background:rgba(255,255,255,.92);color:#7a2d00;font-weight:800;border-radius:999px;padding:8px 14px;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.15);animation:floaty 5s ease-in-out infinite;z-index:1}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.bubble{animation:none}.flashinner{transition:none}}
+@media (max-width:640px){.bubble{display:none}}
+.badge{display:inline-block;background:#fff;color:#8a3d02;padding:7px 15px;border-radius:999px;font-size:14px;font-weight:800;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(30px,6vw,50px);line-height:1.12;margin:16px 0 10px;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.hero p{max-width:700px;margin:0 auto;font-size:19px;color:#fff7ea}
+.hero .cta{display:inline-block;margin-top:20px;background:#fff;color:#c2410c;text-decoration:none;font-weight:900;padding:16px 32px;border-radius:999px;font-size:19px;border:none;min-height:56px;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.mascotrow{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin-top:20px;flex-wrap:wrap}
+.mascot{width:150px;height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.25));animation:floaty 4s ease-in-out infinite}
+.speech{background:#fff;color:var(--ink);border-radius:20px;padding:14px 18px;max-width:340px;text-align:left;font-weight:700;box-shadow:var(--shadow);position:relative}
+.speech small{display:block;color:var(--muted);font-weight:600;margin-top:4px}
+.btn{background:var(--brand);color:#fff;border:none;padding:13px 24px;border-radius:999px;font-weight:800;min-height:50px;box-shadow:0 8px 18px rgba(232,93,4,.25)}
+.btn:hover{background:#c94e03}
+.btn.secondary{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .btn.green{background:var(--green)}
-.btn.small{padding:8px 16px;min-height:44px;font-size:15px}
+.btn.purple{background:var(--purple)}
+.btn.small{padding:9px 17px;min-height:44px;font-size:15px}
 section{padding:30px 0}
-h2{font-size:clamp(24px,4vw,32px);margin:0 0 8px}
+h2{font-size:clamp(25px,4vw,34px);margin:0 0 8px}
 .sub{color:var(--muted);margin-top:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:20px;color:var(--ink);box-shadow:var(--shadow)}
 .card h3{margin-top:0}
-.stepnum{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;margin-bottom:10px}
-.progresswrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
-.bar{height:16px;background:#f3e6cf;border-radius:999px;overflow:hidden}
-.bar>div{height:100%;background:linear-gradient(90deg,var(--brand2),var(--green));width:0%;transition:width .3s}
-.day{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
-.day.done{border-color:var(--green);background:#f4fbf9}
+.stepnum{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--brand2));color:#5b2a00;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;margin-bottom:10px;box-shadow:var(--shadow)}
+.levelcard{background:linear-gradient(135deg,#fff7e0,#ffffff);border:2px solid #f5cf7a}
+.garden{font-size:30px;letter-spacing:4px;line-height:1.3}
+.progresswrap{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.bar{height:18px;background:#f3e6cf;border-radius:999px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--brand2),var(--green));width:0%;transition:width .4s}
+.day{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);color:var(--ink)}
+.day.done{border-color:var(--green);background:#f2fbf7}
 .day h3{margin:0 0 4px}
 .words{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.word{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.word{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;color:var(--ink)}
 .word b{font-size:17px}
-.mission{background:#fdf6e9;border-left:4px solid var(--brand2);padding:10px 14px;border-radius:8px;margin:8px 0}
+.mission{background:#fdf6e9;border-left:5px solid var(--brand2);padding:10px 14px;border-radius:10px;margin:8px 0;color:var(--ink)}
 .timer{text-align:center}
-.clock{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0}
-.phase{font-size:20px;font-weight:700;color:var(--brand)}
+.clock{font-size:66px;font-weight:900;font-variant-numeric:tabular-nums;margin:8px 0;color:var(--ink)}
+.phase{font-size:21px;font-weight:800;color:#b44a02}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;min-height:44px;color:var(--ink)}
 .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-.flash{perspective:600px;min-height:170px}
-.flashinner{position:relative;width:100%;height:100%;min-height:170px;transition:transform .4s;transform-style:preserve-3d;cursor:pointer}
+.flash{perspective:600px;min-height:176px}
+.flashinner{position:relative;width:100%;height:100%;min-height:176px;transition:transform .4s;transform-style:preserve-3d;cursor:pointer}
 .flash.flipped .flashinner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
-.face.front{background:linear-gradient(135deg,#fff1d6,#ffe3ae);border:1px solid var(--line)}
-.face.back{background:var(--green);color:#fff;transform:rotateY(180deg)}
-.face .hindi{font-size:34px;font-weight:800}
-.face .roman{font-size:18px;color:var(--muted)}
-.face.back .roman{color:#dff5f1}
-input[type=number]{font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;width:150px;min-height:48px}
-.week{display:flex;gap:8px;align-items:flex-end;height:130px;margin-top:16px}
-.wday{flex:1;text-align:center}
-.wbar{background:var(--green);border-radius:8px 8px 0 0;min-height:4px;margin:0 auto;width:70%}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer;padding:6px 0}
-.rhyme{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.face.front{background:linear-gradient(135deg,#fff1d6,#ffe3ae);border:2px solid var(--line);color:var(--ink)}
+.face.back{background:var(--green-d);color:#fff;transform:rotateY(180deg)}
+.face .hindi{font-size:34px;font-weight:900}
+.face .roman{font-size:18px;color:#6b5a4a}
+.face.back .roman{color:#e6fff7}
+input[type=number]{font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;width:150px;min-height:48px;color:var(--ink);background:#fff}
+.week{display:flex;gap:8px;align-items:flex-end;height:132px;margin-top:16px}
+.wday{flex:1;text-align:center;color:var(--ink)}
+.wbar{background:linear-gradient(180deg,#35b48f,var(--green-d));border-radius:8px 8px 0 0;min-height:4px;margin:0 auto;width:70%}
+details{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px;color:var(--ink)}
+summary{font-weight:800;cursor:pointer;padding:6px 0}
+.rhyme{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--ink);box-shadow:var(--shadow)}
 .rhyme .dev{font-size:19px;line-height:1.7}
 .rhyme .rom{color:var(--muted);font-size:15px;line-height:1.7}
 ol.missions li{margin-bottom:10px}
-footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);text-align:center}
-.notice{background:#fff;border:1px dashed var(--brand2);border-radius:12px;padding:14px 18px}
+footer{border-top:2px solid var(--line);padding:26px 0 42px;color:var(--muted);text-align:center}
+.notice{background:#fff;border:2px dashed var(--brand2);border-radius:16px;padding:14px 18px;color:var(--ink)}
+.gamecard{background:linear-gradient(180deg,#ffffff,#fffaf0)}
+.scorebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0;font-weight:800}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.optbtn{background:#fff;border:3px solid var(--line);border-radius:18px;padding:18px 12px;font-weight:800;font-size:19px;min-height:64px;color:var(--ink);box-shadow:var(--shadow)}
+.optbtn.correct{background:#d9f7e8;border-color:var(--green)}
+.optbtn.wrong{background:#ffe1e1;border-color:#d64545}
+.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(min-width:640px){.memgrid{grid-template-columns:repeat(4,1fr)}}
+.memcard{min-height:92px;border-radius:16px;border:3px solid var(--line);background:linear-gradient(135deg,#ffd166,#ff9e00);color:#5b2a00;font-weight:900;font-size:21px;padding:10px}
+.memcard.open{background:#fff;color:var(--ink);border-color:var(--green)}
+.memcard.matched{background:#d9f7e8;color:var(--ink);border-color:var(--green)}
+.bigicon{width:150px;height:150px;margin:10px auto;display:block}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
+.badgeitem{text-align:center;padding:18px 10px;border-radius:var(--radius);border:2px solid var(--line);background:#fff;color:var(--ink)}
+.badgeitem.locked{opacity:.55;background:#f6efe3}
+.badgeitem .bic{font-size:42px;line-height:1.1}
+.surprise{background:linear-gradient(135deg,#7b5ea7,#ff6b9d);color:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.surprise .wordbig{font-size:40px;font-weight:900}
+#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:60;display:none}
 .printonly{display:none}
 @media print{
-  header,.no-print,.cta,.btn,.chip,.timerbtns{display:none!important}
+  header,.no-print,.cta,.btn,.chip,.timerbtns,.hero .bubble{display:none!important}
   body{background:#fff;font-size:13px}
+  .hero{background:#fff;color:#000;margin:0}
+  .hero p{color:#333}
   .printonly{display:block}
-  .day,.card,.rhyme{break-inside:avoid;border:1px solid #999}
+  .day,.card,.rhyme{break-inside:avoid;border:1px solid #999;box-shadow:none}
   section{padding:10px 0}
   .flashinner{transform:none!important}
   .face{position:static;backface-visibility:visible}
@@ -86,20 +124,86 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);t
 </style>
 </head>
 <body>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
 <header class="no-print"><div class="wrap nav">
 <div class="logo">Bilingual <span>Home</span></div>
 <nav aria-label="Main">
-<a href="#routine">30 Days</a><a href="#cards">Word Cards</a><a href="#timer">Timer</a><a href="#rhymes">Rhymes</a><a href="#faq">FAQ</a>
+<a href="#games">Games</a><a href="#routine">30 Days</a><a href="#cards">Word Cards</a><a href="#timer">Timer</a><a href="#badges">Badges</a><a href="#faq">FAQ</a>
+<span class="starpill" aria-label="Your stars"><span class="star">★</span><span id="starCount">0</span></span>
+<button class="mutebtn" id="muteBtn" type="button" aria-pressed="false">Sound: On</button>
 </nav></div></header>
 
 <main class="wrap">
 <div class="hero">
+<span class="bubble" style="top:26px;left:4%">नमस्ते!</span>
+<span class="bubble" style="top:70px;right:5%;animation-delay:1s">आम</span>
+<span class="bubble" style="bottom:110px;left:7%;animation-delay:2s">खेलो!</span>
+<span class="bubble" style="bottom:60px;right:8%;animation-delay:.5s">बहुत बढ़िया!</span>
+<div class="inner">
 <span class="badge">For ages 3–9 · Free · No signup</span>
 <h1>Your child understands Hindi.<br>Help them answer in Hindi too.</h1>
-<p>A gentle 10-minute daily routine for Indian families abroad — five words, one home mission, one story or grandparent moment. No classes, no pressure, no app to install.</p>
-<a class="cta" href="#routine">Start Day 1 →</a>
-<p style="margin-top:14px;font-size:15px">Made for parents. Progress stays on your device only.</p>
+<p>A fun 10-minute daily Hindi adventure — games, stars, songs and grandparent calls. No classes, no pressure, no app to install.</p>
+<a class="cta" href="#games">Khelna Shuru Karo →</a>
+<div class="mascotrow">
+<svg class="mascot" viewBox="0 0 200 200" role="img" aria-label="Mithu the parrot mascot"><ellipse cx="100" cy="118" rx="52" ry="60" fill="#2fbf71"/><ellipse cx="100" cy="132" rx="34" ry="42" fill="#b8f1cc"/><circle cx="100" cy="58" r="38" fill="#2fbf71"/><path d="M100 22 q6 -18 22 -20 q-4 14 -14 22" fill="#ffd166"/><circle cx="86" cy="54" r="7" fill="#ffffff"/><circle cx="114" cy="54" r="7" fill="#ffffff"/><circle cx="86" cy="55" r="3.5" fill="#2b2118"/><circle cx="114" cy="55" r="3.5" fill="#2b2118"/><path d="M92 66 q8 10 16 0 q-3 14 -8 14 q-5 0 -8 -14" fill="#ff8c42"/><path d="M52 108 q-26 10 -22 34 q18 -4 28 -18" fill="#1f8a70"/><path d="M148 108 q26 10 22 34 q-18 -4 -28 -18" fill="#1f8a70"/><path d="M86 176 l-6 12 M114 176 l6 12" stroke="#ff8c42" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="speech"><span id="mithuLine">Namaste! Main Mithu hoon. Aaj Hindi khelein?</span><small>Mithu · your Hindi dost</small></div>
 </div>
+</div></div>
+
+<section aria-labelledby="level-h">
+<div class="card levelcard">
+<h2 id="level-h" style="margin-bottom:4px">Tumhara Level · Your Level</h2>
+<p class="sub" id="levelText">Level 1 — Shuruaat Star</p>
+<div class="garden" id="gardenView" aria-label="Progress garden">🌱</div>
+<div class="bar" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="levelBarWrap"><div id="levelBar"></div></div>
+<p id="levelHint" style="margin:8px 0 0">Stars kamao — din complete karo, games jeeto, minutes likho!</p>
+</div>
+</section>
+
+<section aria-labelledby="surprise-h">
+<div class="surprise">
+<h2 id="surprise-h" style="color:#fff">Aaj ka Surprise</h2>
+<p style="margin-top:0">Ek shabd, ek mazedaar mission — bas ek tap!</p>
+<div id="surpriseBox"><p>Button dabao, Mithu tumhare liye surprise layega.</p></div>
+<button class="btn" id="surpriseBtn" type="button" style="background:#fff;color:#7a2d00;margin-top:10px">Surprise Dikhao!</button>
+</div>
+</section>
+
+<section id="games" aria-labelledby="games-h">
+<h2 id="games-h">Khel Khel Mein Seekho</h2>
+<p class="sub">Teen games, dher saare stars. Galti ho to koi baat nahi — phir se try karo!</p>
+
+<div class="card gamecard" style="margin-bottom:16px">
+<h3>1. Suno aur Chuno <span style="color:var(--muted);font-size:15px">(Listen &amp; Tap)</span></h3>
+<p>Shabd suno, phir sahi matlab chuno. Awaz na aaye to Roman shabd dikhega.</p>
+<div class="scorebar"><span id="g1Score">Score: 0 / 0</span><button class="btn small" id="g1Start" type="button">Game Shuru Karo</button><button class="btn small secondary" id="g1Hear" type="button">Phir Sunao</button></div>
+<p id="g1Prompt" role="status" style="font-weight:800;font-size:20px">Shuru karne ke liye button dabao.</p>
+<div class="optgrid" id="g1Options"></div>
+</div>
+
+<div class="card gamecard" style="margin-bottom:16px">
+<h3>2. Jodi Milao <span style="color:var(--muted);font-size:15px">(Memory Match)</span></h3>
+<p>Hindi shabd ko uske English matlab se milao. Kam moves, zyada stars!</p>
+<div class="scorebar"><span id="g2Score">Moves: 0 · Jodiyan: 0 / 6</span><button class="btn small green" id="g2Start" type="button">Naya Game</button></div>
+<p id="g2Prompt" role="status" style="font-weight:800">Naya Game dabao aur jodiyan dhundho.</p>
+<div class="memgrid" id="g2Grid"></div>
+</div>
+
+<div class="card gamecard">
+<h3>3. Tasveer Dekho, Shabd Chuno <span style="color:var(--muted);font-size:15px">(Picture Quiz)</span></h3>
+<p>Tasveer dekho aur sahi Hindi shabd chuno.</p>
+<div class="scorebar"><span id="g3Score">Score: 0 / 0</span><button class="btn small purple" id="g3Start" type="button">Quiz Shuru Karo</button></div>
+<div id="g3Icon"></div>
+<p id="g3Prompt" role="status" style="font-weight:800;font-size:20px;text-align:center">Quiz shuru karo!</p>
+<div class="optgrid" id="g3Options"></div>
+</div>
+</section>
+
+<section id="badges" aria-labelledby="badges-h">
+<h2 id="badges-h">Mere Badges</h2>
+<p class="sub">Badges jeeto aur apna bagicha bada karo. Band badge matlab — abhi jeetna baaki hai!</p>
+<div class="badges" id="badgeGrid"></div>
+</section>
 
 <section aria-labelledby="how">
 <h2 id="how">How it works</h2>
@@ -113,7 +217,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);t
 
 <section id="routine" aria-labelledby="routine-h">
 <h2 id="routine-h">Your 30-Day Routine</h2>
-<p class="sub">Do one day at a time. Miss a day? Just continue — no punishment, no streak guilt. Tap “Mark done” when you finish.</p>
+<p class="sub">Do one day at a time. Miss a day? Just continue — no punishment, no streak guilt. Tap “Mark done” when you finish and earn stars!</p>
 <div class="progresswrap">
 <strong id="progressText">0 of 30 days done</strong>
 <div class="bar" role="progressbar" aria-label="Routine progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBarWrap"><div id="progressBar"></div></div>
@@ -140,7 +244,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);t
 
 <section id="cards" aria-labelledby="cards-h">
 <h2 id="cards-h">Word Cards</h2>
-<p class="sub">Tap a card to flip it. Tap “Sunao 🔊” to hear the Hindi word if your device has a Hindi voice.</p>
+<p class="sub">Tap a card to flip it. Tap “Sunao” to hear the Hindi word if your device has a Hindi voice.</p>
 <div class="filters no-print" id="filters" role="group" aria-label="Card categories"></div>
 <button class="btn green small no-print" id="shuffleBtn" type="button">Shuffle cards</button>
 <p id="voiceMsg" role="status" style="min-height:24px"></p>
@@ -149,7 +253,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);t
 
 <section id="tracker" aria-labelledby="tracker-h">
 <h2 id="tracker-h">Hindi Minutes Tracker</h2>
-<p class="sub">Log how many minutes of Hindi your child heard or spoke today. Small minutes add up.</p>
+<p class="sub">Log how many minutes of Hindi your child heard or spoke today. Small minutes add up — aur stars bhi milte hain!</p>
 <div class="card">
 <label for="minsInput"><strong>Today's Hindi minutes</strong></label><br>
 <input type="number" id="minsInput" min="0" max="600" placeholder="e.g. 10">
@@ -194,7 +298,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);t
 <details><summary>What if I am not fluent in Hindi myself?</summary><p>That's okay. Learn the 5 words with your child — the cards give Devanagari, Roman Hindi and English meaning. Children love learning together with a parent.</p></details>
 <details><summary>What if we miss days?</summary><p>Continue from the next day. Language grows with regular small contact, not perfect streaks. There is no fail state here.</p></details>
 <details><summary>Will two languages confuse my child?</summary><p>Children commonly learn to use different languages with different people and places. If you have concerns about your child's speech development, talk to your pediatrician or a speech professional.</p></details>
-<details><summary>Is my data collected?</summary><p>No. There is no signup and no account. Your progress and minutes are saved only in this browser on your device (localStorage). Nothing is sent anywhere. Clearing browser data removes it.</p></details>
+<details><summary>Is my data collected?</summary><p>No. There is no signup and no account. Your progress, stars and minutes are saved only in this browser on your device (localStorage). Nothing is sent anywhere. Clearing browser data removes it.</p></details>
 <details><summary>Will Tamil, Telugu or Gujarati packs come?</summary><p>They are planned for later, one language at a time, so each pack is done properly. Hindi is first.</p></details>
 </section>
 
@@ -257,9 +361,108 @@ var RHYMES=[
 ];
 var MISSIONS=["Say “Namaste! Kaise ho?” and wait for the answer.","Count from ek to das with fingers.","Show one red thing and say “ye laal hai.”","Name three kitchen things in Hindi.","Tell grandparents one thing you ate today, in Hindi.","Ask: “Aapko kaunsa phal pasand hai?”","Teach grandparents one English word — then learn one Hindi word back.","Show your room: “ye mera kamra hai.”","Ask for a story: “Ek kahaani sunaiye.”","Say “Aapki yaad aati hai” and blow a kiss."];
 
+
 function $(id){return document.getElementById(id)}
-function loadDone(){try{return JSON.parse(localStorage.getItem("bh_done")||"[]")}catch(e){return[]}}
-function saveDone(a){localStorage.setItem("bh_done",JSON.stringify(a))}
+function lsGet(k,f){try{var v=localStorage.getItem(k);return v===null?f:JSON.parse(v)}catch(e){return f}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function loadDone(){return lsGet("bh_done",[])}
+function saveDone(a){lsSet("bh_done",a)}
+function allWords(){var out=[];Object.keys(CARDS).forEach(function(c){CARDS[c].forEach(function(w){out.push(w)})});return out}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* Sounds (WebAudio, no files) */
+var audioCtx=null;
+function muted(){return lsGet("bh_muted",false)===true}
+function tone(freq,dur,type,delay,vol){
+  if(muted())return;
+  try{
+    if(!audioCtx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC()}
+    if(audioCtx.state==="suspended"){audioCtx.resume()}
+    var t=audioCtx.currentTime+(delay||0);
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.02);
+  }catch(e){}
+}
+function sndPop(){tone(620,0.12,"sine",0,0.14)}
+function sndCorrect(){tone(880,0.14,"sine",0,0.16);tone(1318,0.2,"sine",0.1,0.16)}
+function sndWrong(){tone(220,0.22,"triangle",0,0.12)}
+function sndWin(){[523,659,784,1046].forEach(function(f,i){tone(f,0.22,"sine",i*0.11,0.16)})}
+function drawMute(){$("muteBtn").textContent=muted()?"Sound: Off":"Sound: On";$("muteBtn").setAttribute("aria-pressed",muted()?"true":"false")}
+$("muteBtn").addEventListener("click",function(){lsSet("bh_muted",!muted());drawMute();sndPop()});
+drawMute();
+
+/* Confetti (canvas, no library) */
+function confettiBurst(){
+  var c=$("confettiCanvas");if(!c)return;
+  var ctx=c.getContext("2d");c.width=window.innerWidth;c.height=window.innerHeight;c.style.display="block";
+  var colors=["#ff6b35","#ffd166","#2fbf71","#ff6b9d","#3a86ff","#7b5ea7"],parts=[];
+  for(var i=0;i<110;i++){parts.push({x:window.innerWidth/2+(Math.random()-0.5)*260,y:window.innerHeight*0.35,vx:(Math.random()-0.5)*9,vy:-(Math.random()*8+4),s:Math.random()*9+5,col:pick(colors),r:Math.random()*Math.PI})}
+  var start=Date.now();
+  function frame(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.28;p.r+=0.08;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.col;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62);ctx.restore()});
+    if(Date.now()-start<1800){requestAnimationFrame(frame)}else{ctx.clearRect(0,0,c.width,c.height);c.style.display="none"}
+  }
+  frame();
+}
+
+/* Stars, levels, badges */
+var LEVELS=[[0,"Level 1 — Shuruaat Star","🌱"],[10,"Level 2 — Bolne Wala Dost","🌿"],[25,"Level 3 — Shabd Sher","🌳"],[50,"Level 4 — Kahani Star","🌸"],[100,"Level 5 — Hindi Hero","🏆"]];
+function getStars(){return lsGet("bh_stars",0)}
+function awardStars(n){
+  var s=getStars()+n;lsSet("bh_stars",s);drawStars();checkBadges();
+}
+function drawStars(){
+  var s=getStars();$("starCount").textContent=s;
+  var lv=LEVELS[0],next=null;
+  LEVELS.forEach(function(L,i){if(s>=L[0]){lv=L;next=LEVELS[i+1]||null}});
+  $("levelText").textContent=lv[1]+" · "+s+" stars";
+  $("gardenView").textContent=lv[2]+" "+(s>=10?"🌿":"")+" "+(s>=25?"🌳":"")+" "+(s>=50?"🌸":"")+" "+(s>=100?"🏆":"");
+  var pct=next?Math.round((s-lv[0])/(next[0]-lv[0])*100):100;
+  $("levelBar").style.width=pct+"%";$("levelBarWrap").setAttribute("aria-valuenow",pct);
+  $("levelHint").textContent=next?("Agla level: "+next[1]+" — aur "+(next[0]-s)+" stars chahiye!"):"Tum Hindi Hero ho! Bahut badhiya!";
+}
+var BADGES=[
+{id:"first-day",icon:"🌱",name:"Pehla Din",en:"First Day",test:function(){return loadDone().length>=1}},
+{id:"seven-days",icon:"🔥",name:"7 Din Wala",en:"7 Days Done",test:function(){return loadDone().length>=7}},
+{id:"word-star",icon:"★",name:"Shabd Star",en:"Word Star",test:function(){return lsGet("bh_cardTaps",0)>=10}},
+{id:"game-winner",icon:"🎮",name:"Khel Jeeta",en:"Game Winner",test:function(){return lsGet("bh_gameWins",0)>=1}},
+{id:"story-teller",icon:"📖",name:"Kahani Wala",en:"Story Teller",test:function(){return lsGet("bh_stories",0)>=1}},
+{id:"hindi-hero",icon:"🏆",name:"Hindi Hero",en:"30 Days Done",test:function(){return loadDone().length>=30}}
+];
+function checkBadges(){
+  var have=lsGet("bh_badges",[]),changed=false;
+  BADGES.forEach(function(b){if(have.indexOf(b.id)<0&&b.test()){have.push(b.id);changed=true}});
+  if(changed){lsSet("bh_badges",have)}
+  drawBadges(have);
+}
+function drawBadges(have){
+  have=have||lsGet("bh_badges",[]);
+  var html="";
+  BADGES.forEach(function(b){
+    var got=have.indexOf(b.id)>=0;
+    html+='<div class="badgeitem'+(got?"":" locked")+'"><div class="bic">'+b.icon+'</div><strong>'+b.name+'</strong><div>'+b.en+'</div><div>'+(got?"Jeet liya! ✓":"Abhi band hai")+'</div></div>';
+  });
+  $("badgeGrid").innerHTML=html;
+}
+function gameWon(){
+  lsSet("bh_gameWins",lsGet("bh_gameWins",0)+1);
+  awardStars(5);sndWin();confettiBurst();mithuSay(true);
+}
+
+/* Mithu praise */
+var PRAISE=["Shabash! Tum bahut accha kar rahe ho!","Bahut badhiya! Ek aur shabd seekho!","Wah! Tumhari Hindi chamak rahi hai!","Khelte khelte seekhna sabse mazedaar hai!","Dadi ko ye shabd sunana, wo khush hongi!","Tum Hindi Hero ban rahe ho!"];
+var praiseIx=0;
+function mithuSay(win){
+  praiseIx=(praiseIx+1)%PRAISE.length;
+  $("mithuLine").textContent=win?"Jeet gaye! Shabash, shabash!":PRAISE[praiseIx];
+}
+setInterval(function(){mithuSay(false)},7000);
+
+/* Days */
 function renderDays(){
   var done=loadDone(),html="";
   DAYS.forEach(function(d,i){
@@ -269,69 +472,77 @@ function renderDays(){
     html+='</div><div class="mission"><strong>Home mission:</strong> '+d.m+'</div>';
     html+='<div class="mission"><strong>Grandparent call:</strong> '+d.c+'</div>';
     html+='<p><strong>Story prompt:</strong> '+d.s+'</p>';
-    html+='<button class="btn small no-print" type="button" data-day="'+n+'">'+(isDone?"Done ✓ (tap to undo)":"Mark Day "+n+" done")+'</button></article>';
+    html+='<button class="btn small no-print" type="button" data-day="'+n+'">'+(isDone?"Done ✓ (tap to undo)":"Mark Day "+n+" done ★")+'</button></article>';
   });
   $("days").innerHTML=html;
   var count=done.length;
   $("progressText").textContent=count+" of 30 days done";
   $("progressBar").style.width=(count/30*100)+"%";
   $("progressBarWrap").setAttribute("aria-valuenow",count);
-  var streak=0;for(var k=30;k>=1;k--){if(done.indexOf(k)>=0){streak++;}else if(streak>0){break;}}
   $("streakText").textContent=count===0?"Start with Day 1 whenever you are ready.":(count===30?"All 30 days done — bahut badhiya! Repeat your favourite days anytime.":count+" day(s) done. Keep going at your own pace — missing a day is fine.");
-  var btns=document.querySelectorAll("[data-day]");
-  btns.forEach(function(b){b.addEventListener("click",function(){var n=parseInt(b.getAttribute("data-day"),10);var d=loadDone();var ix=d.indexOf(n);if(ix>=0){d.splice(ix,1)}else{d.push(n)}saveDone(d);renderDays();})});
+  document.querySelectorAll("[data-day]").forEach(function(b){b.addEventListener("click",function(){
+    var n=parseInt(b.getAttribute("data-day"),10);var d=loadDone();var ix=d.indexOf(n);
+    if(ix>=0){d.splice(ix,1);saveDone(d);renderDays()}
+    else{d.push(n);saveDone(d);renderDays();awardStars(3);sndCorrect();confettiBurst();mithuSay(false)}
+  })});
 }
-$("resetBtn").addEventListener("click",function(){if(confirm("Reset all 30-day progress on this device?")){localStorage.removeItem("bh_done");renderDays();}});
+$("resetBtn").addEventListener("click",function(){if(confirm("Reset all 30-day progress on this device? Stars and badges stay.")){localStorage.removeItem("bh_done");renderDays();checkBadges()}});
 
 /* Timer */
 var total=600,left=600,timerId=null;
 function fmt(s){var m=Math.floor(s/60),ss=s%60;return m+":"+(ss<10?"0":"")+ss}
 function phaseFor(elapsed){if(elapsed<180)return["Words time — say today's 5 words","Point, touch, repeat each word together."];if(elapsed<420)return["Home mission time","Use the words in your kitchen or home."];return["Story / call time","Tell a tiny story, or use the words with grandparents."]}
-function drawTimer(){$("clock").textContent=fmt(left);var el=total-left;if(left===total){$("phaseLabel").textContent="Ready when you are";$("phaseHint").textContent="Words (3 min) → Home mission (4 min) → Story / call (3 min)";return}if(left<=0){$("phaseLabel").textContent="Ho gaya! Well done 🎉";$("phaseHint").textContent="Mark today done in the routine above.";return}var p=phaseFor(el);$("phaseLabel").textContent=p[0];$("phaseHint").textContent=p[1]}
-$("timerStart").addEventListener("click",function(){if(timerId)return;timerId=setInterval(function(){if(left>0){left--;drawTimer()}if(left<=0){clearInterval(timerId);timerId=null;drawTimer()}},1000)});
+function drawTimer(){$("clock").textContent=fmt(left);var el=total-left;if(left===total){$("phaseLabel").textContent="Ready when you are";$("phaseHint").textContent="Words (3 min) → Home mission (4 min) → Story / call (3 min)";return}if(left<=0){$("phaseLabel").textContent="Ho gaya! Well done";$("phaseHint").textContent="Mark today done in the routine above.";return}var p=phaseFor(el);$("phaseLabel").textContent=p[0];$("phaseHint").textContent=p[1]}
+$("timerStart").addEventListener("click",function(){if(timerId)return;sndPop();timerId=setInterval(function(){if(left>0){left--;drawTimer()}if(left<=0){clearInterval(timerId);timerId=null;drawTimer();lsSet("bh_stories",lsGet("bh_stories",0)+1);awardStars(2);sndWin();confettiBurst()}},1000)});
 $("timerPause").addEventListener("click",function(){if(timerId){clearInterval(timerId);timerId=null}});
 $("timerReset").addEventListener("click",function(){if(timerId){clearInterval(timerId);timerId=null}left=total;drawTimer()});
 drawTimer();
 
-/* Word cards */
+/* Speech + word cards */
 var currentCat="Kitchen",currentCards=[];
-function speakHindi(text){
-  var msg=$("voiceMsg");
-  if(!("speechSynthesis" in window)){msg.textContent="Sorry — speech is not available in this browser. Please read the Roman Hindi aloud together.";return}
+function hindiVoice(){
+  if(!("speechSynthesis" in window))return null;
   var voices=speechSynthesis.getVoices()||[];
-  var hi=voices.filter(function(v){return (v.lang||"").toLowerCase().indexOf("hi")===0})[0];
+  return voices.filter(function(v){return (v.lang||"").toLowerCase().indexOf("hi")===0})[0]||null;
+}
+function speakHindi(text,msgEl){
+  var msg=msgEl||$("voiceMsg");
+  if(!("speechSynthesis" in window)){if(msg)msg.textContent="Speech is not available in this browser. Please read the Roman Hindi aloud together: "+text;return false}
+  var hi=hindiVoice();
   var u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=0.85;
-  if(hi){u.voice=hi;msg.textContent=""}else{msg.textContent="No Hindi voice found on this device — playing with the default voice. The Roman Hindi spelling will still help you say it."}
+  if(hi){u.voice=hi;if(msg)msg.textContent=""}else{if(msg)msg.textContent="No Hindi voice on this device — Roman Hindi is shown so you can say it aloud together."}
   speechSynthesis.cancel();speechSynthesis.speak(u);
+  return !!hi;
 }
 function renderFilters(){
   var html="";Object.keys(CARDS).forEach(function(c){html+='<button class="chip'+(c===currentCat?" active":"")+'" type="button" data-cat="'+c+'">'+c+'</button>'});
   $("filters").innerHTML=html;
   document.querySelectorAll("[data-cat]").forEach(function(b){b.addEventListener("click",function(){currentCat=b.getAttribute("data-cat");currentCards=CARDS[currentCat].slice();renderFilters();renderCards()})});
 }
+function bumpCardTaps(){lsSet("bh_cardTaps",lsGet("bh_cardTaps",0)+1);checkBadges()}
 function renderCards(){
   var html="";
   currentCards.forEach(function(w,i){
     html+='<div class="flash" id="flash'+i+'"><div class="flashinner" role="button" tabindex="0" aria-label="Flip card '+w[2]+'" data-flip="'+i+'">'
     +'<div class="face front"><div class="hindi">'+w[0]+'</div><div class="roman">'+w[1]+'</div><div>Tap to flip</div></div>'
     +'<div class="face back"><div class="hindi" style="font-size:26px">'+w[2]+'</div><div class="roman">'+w[0]+' · '+w[1]+'</div></div>'
-    +'</div></div><button class="btn small green no-print" type="button" data-say="'+w[0]+'" style="margin:-6px 0 10px">Sunao 🔊</button>';
+    +'</div></div><button class="btn small green no-print" type="button" data-say="'+w[0]+'" style="margin:-6px 0 10px">Sunao</button>';
   });
   $("cardGrid").innerHTML=html;
   document.querySelectorAll("[data-flip]").forEach(function(el){
-    function flip(){el.parentElement.classList.toggle("flipped")}
+    function flip(){el.parentElement.classList.toggle("flipped");sndPop();bumpCardTaps()}
     el.addEventListener("click",flip);
     el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
   });
-  document.querySelectorAll("[data-say]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();speakHindi(b.getAttribute("data-say"))})});
+  document.querySelectorAll("[data-say]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();speakHindi(b.getAttribute("data-say"));bumpCardTaps()})});
 }
-$("shuffleBtn").addEventListener("click",function(){for(var i=currentCards.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=currentCards[i];currentCards[i]=currentCards[j];currentCards[j]=t}renderCards()});
+$("shuffleBtn").addEventListener("click",function(){shuffle(currentCards);renderCards();sndPop()});
 if("speechSynthesis" in window){speechSynthesis.getVoices()}
 currentCards=CARDS[currentCat].slice();renderFilters();renderCards();
 
 /* Tracker */
 function todayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function loadMins(){try{return JSON.parse(localStorage.getItem("bh_minutes")||"{}")}catch(e){return{}}}
+function loadMins(){return lsGet("bh_minutes",{})}
 function renderWeek(){
   var mins=loadMins(),html="",totalM=0,max=10,days=[];
   for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=todayKey(d);var v=mins[k]||0;days.push({d:d,v:v});totalM+=v;if(v>max)max=v}
@@ -339,9 +550,138 @@ function renderWeek(){
   $("weekView").innerHTML=html;
   $("weekTotal").textContent="Total this week: "+totalM+" minutes of Hindi. Every minute counts.";
 }
-$("logBtn").addEventListener("click",function(){var v=parseInt($("minsInput").value,10);if(isNaN(v)||v<0){alert("Please enter minutes, for example 10.");return}var mins=loadMins();mins[todayKey(new Date())]=v;localStorage.setItem("bh_minutes",JSON.stringify(mins));renderWeek()});
-$("clearWeekBtn").addEventListener("click",function(){if(confirm("Clear this week's logged minutes on this device?")){var mins=loadMins();for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);delete mins[todayKey(d)]}localStorage.setItem("bh_minutes",JSON.stringify(mins));renderWeek()}});
+$("logBtn").addEventListener("click",function(){var v=parseInt($("minsInput").value,10);if(isNaN(v)||v<0){alert("Please enter minutes, for example 10.");return}var mins=loadMins();var isNew=!(todayKey(new Date()) in mins);mins[todayKey(new Date())]=v;lsSet("bh_minutes",mins);renderWeek();if(isNew&&v>0){awardStars(1);sndCorrect()}});
+$("clearWeekBtn").addEventListener("click",function(){if(confirm("Clear this week's logged minutes on this device?")){var mins=loadMins();for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);delete mins[todayKey(d)]}lsSet("bh_minutes",mins);renderWeek()}});
 renderWeek();
+
+/* Surprise */
+$("surpriseBtn").addEventListener("click",function(){
+  var w=pick(allWords()),d=pick(DAYS);
+  $("surpriseBox").innerHTML='<div class="wordbig">'+w[0]+'</div><p style="margin:4px 0"><strong>'+w[1]+'</strong> — '+w[2]+'</p><p style="margin:4px 0">Mission: '+d.m+'</p>';
+  sndPop();speakHindi(w[0],null);
+});
+
+/* Game 1: Suno aur Chuno */
+var g1={round:0,score:0,total:5,answer:null,locked:false};
+function g1Next(){
+  if(g1.round>=g1.total){
+    $("g1Prompt").textContent="Game khatm! Score: "+g1.score+" / "+g1.total+(g1.score>=3?" — Shabash!":" — Phir try karo!");
+    $("g1Options").innerHTML="";
+    if(g1.score>=3){gameWon()}else{sndWrong()}
+    return;
+  }
+  g1.locked=false;
+  var words=allWords();
+  g1.answer=pick(words);
+  var opts=[g1.answer];
+  while(opts.length<4){var w=pick(words);if(opts.indexOf(w)<0)opts.push(w)}
+  shuffle(opts);
+  $("g1Score").textContent="Score: "+g1.score+" / "+g1.round+" · Round "+(g1.round+1)+" / "+g1.total;
+  var hasVoice=!!hindiVoice();
+  $("g1Prompt").textContent=hasVoice?"Suno… kaunsa matlab sahi hai?":"Shabd hai: "+g1.answer[1]+" — sahi matlab chuno!";
+  speakHindi(g1.answer[0],$("g1Prompt"));
+  if(!hasVoice){$("g1Prompt").textContent="Shabd hai: "+g1.answer[1]+" ("+g1.answer[0]+") — sahi matlab chuno!"}
+  var html="";
+  opts.forEach(function(w){html+='<button class="optbtn" type="button" data-g1="'+w[2]+'">'+w[2]+'</button>'});
+  $("g1Options").innerHTML=html;
+  document.querySelectorAll("[data-g1]").forEach(function(b){b.addEventListener("click",function(){
+    if(g1.locked)return;g1.locked=true;
+    var ok=b.getAttribute("data-g1")===g1.answer[2];
+    b.classList.add(ok?"correct":"wrong");
+    if(ok){g1.score++;sndCorrect();$("g1Prompt").textContent="Sahi! "+g1.answer[0]+" matlab "+g1.answer[2]}else{sndWrong();$("g1Prompt").textContent="Koi baat nahi! "+g1.answer[0]+" matlab "+g1.answer[2]}
+    g1.round++;
+    setTimeout(g1Next,1300);
+  })});
+}
+$("g1Start").addEventListener("click",function(){g1={round:0,score:0,total:5,answer:null,locked:false};sndPop();g1Next()});
+$("g1Hear").addEventListener("click",function(){if(g1.answer){speakHindi(g1.answer[0],$("g1Prompt"))}});
+
+/* Game 2: Jodi Milao */
+var g2={open:[],matched:0,moves:0,lock:false};
+function g2Start(){
+  var words=shuffle(allWords().slice()).slice(0,6);
+  var cards=[];
+  words.forEach(function(w,i){cards.push({id:i,label:w[0],kind:"hi"});cards.push({id:i,label:w[2],kind:"en"})});
+  shuffle(cards);
+  g2={open:[],matched:0,moves:0,lock:false};
+  $("g2Score").textContent="Moves: 0 · Jodiyan: 0 / 6";
+  $("g2Prompt").textContent="Do cards kholo — Hindi shabd aur uska matlab milao!";
+  var html="";
+  cards.forEach(function(c,i){html+='<button class="memcard" type="button" data-mem="'+i+'" data-id="'+c.id+'" data-label="'+c.label.replace(/"/g,"")+'">?</button>'});
+  $("g2Grid").innerHTML=html;
+  document.querySelectorAll("[data-mem]").forEach(function(b){b.addEventListener("click",function(){
+    if(g2.lock||b.classList.contains("open")||b.classList.contains("matched"))return;
+    b.classList.add("open");b.textContent=b.getAttribute("data-label");sndPop();
+    g2.open.push(b);
+    if(g2.open.length===2){
+      g2.moves++;g2.lock=true;
+      var a=g2.open[0],c=g2.open[1];
+      if(a.getAttribute("data-id")===c.getAttribute("data-id")){
+        a.classList.add("matched");c.classList.add("matched");g2.matched++;sndCorrect();
+        $("g2Prompt").textContent="Jodi mil gayi! Shabash!";
+        g2.open=[];g2.lock=false;
+        if(g2.matched===6){$("g2Prompt").textContent="Saari jodiyan mil gayin! Moves: "+g2.moves;gameWon()}
+      }else{
+        sndWrong();$("g2Prompt").textContent="Phir try karo!";
+        setTimeout(function(){a.classList.remove("open");c.classList.remove("open");a.textContent="?";c.textContent="?";g2.open=[];g2.lock=false},850);
+      }
+      $("g2Score").textContent="Moves: "+g2.moves+" · Jodiyan: "+g2.matched+" / 6";
+    }
+  })});
+}
+$("g2Start").addEventListener("click",function(){sndPop();g2Start()});
+
+/* Game 3: Picture Quiz with inline SVG icons */
+var ICONS={
+"chammach":'<svg class="bigicon" viewBox="0 0 100 100"><ellipse cx="50" cy="30" rx="14" ry="20" fill="#c0c8d0"/><rect x="46" y="46" width="8" height="42" rx="4" fill="#9aa7b4"/></svg>',
+"gilaas":'<svg class="bigicon" viewBox="0 0 100 100"><path d="M28 18 h44 l-6 64 h-32 z" fill="#bfe3ff" stroke="#3a86ff" stroke-width="4"/><path d="M32 44 h36 l-3 34 h-30 z" fill="#3a86ff" opacity=".55"/></svg>',
+"aam":'<svg class="bigicon" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="30" ry="26" fill="#ffb703"/><path d="M50 34 q4 -14 18 -16 q-2 14 -14 18" fill="#2fbf71"/></svg>',
+"kela":'<svg class="bigicon" viewBox="0 0 100 100"><path d="M22 30 q6 44 52 48 q-34 10 -52 -18 q-8 -14 0 -30" fill="#ffd60a" stroke="#e0a800" stroke-width="3"/></svg>',
+"seb":'<svg class="bigicon" viewBox="0 0 100 100"><circle cx="50" cy="60" r="28" fill="#e63946"/><path d="M50 34 q2 -12 14 -14 q-2 12 -12 16" fill="#2fbf71"/><rect x="47" y="26" width="6" height="12" fill="#7a4a21"/></svg>',
+"kutta":'<svg class="bigicon" viewBox="0 0 100 100"><circle cx="50" cy="56" r="28" fill="#c98a4b"/><ellipse cx="24" cy="42" rx="10" ry="20" fill="#a96f35"/><ellipse cx="76" cy="42" rx="10" ry="20" fill="#a96f35"/><circle cx="40" cy="52" r="4" fill="#2b2118"/><circle cx="60" cy="52" r="4" fill="#2b2118"/><ellipse cx="50" cy="66" rx="8" ry="6" fill="#2b2118"/></svg>',
+"billi":'<svg class="bigicon" viewBox="0 0 100 100"><circle cx="50" cy="58" r="27" fill="#f4a261"/><path d="M28 40 l-4 -16 l16 8 M72 40 l4 -16 l-16 8" fill="#f4a261"/><circle cx="40" cy="54" r="4" fill="#2b2118"/><circle cx="60" cy="54" r="4" fill="#2b2118"/><path d="M44 68 q6 5 12 0" stroke="#2b2118" stroke-width="3" fill="none"/></svg>',
+"chidiya":'<svg class="bigicon" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="28" ry="22" fill="#3a86ff"/><circle cx="68" cy="42" r="13" fill="#3a86ff"/><path d="M80 42 l14 4 l-14 5" fill="#ffb703"/><circle cx="70" cy="40" r="3" fill="#fff"/><path d="M24 58 q-14 -4 -18 -16 q14 2 20 10" fill="#2fbf71"/></svg>',
+"gend":'<svg class="bigicon" viewBox="0 0 100 100"><circle cx="50" cy="52" r="32" fill="#ff6b9d"/><path d="M20 40 q30 16 60 0 M24 68 q26 -14 52 0" stroke="#fff" stroke-width="5" fill="none"/></svg>',
+"ped":'<svg class="bigicon" viewBox="0 0 100 100"><rect x="45" y="58" width="10" height="30" fill="#7a4a21"/><circle cx="50" cy="40" r="26" fill="#2fbf71"/><circle cx="32" cy="50" r="14" fill="#57cc7a"/><circle cx="68" cy="50" r="14" fill="#57cc7a"/></svg>',
+"phool":'<svg class="bigicon" viewBox="0 0 100 100"><circle cx="50" cy="30" r="13" fill="#ff6b9d"/><circle cx="30" cy="50" r="13" fill="#ff6b9d"/><circle cx="70" cy="50" r="13" fill="#ff6b9d"/><circle cx="38" cy="68" r="13" fill="#ff6b9d"/><circle cx="62" cy="68" r="13" fill="#ff6b9d"/><circle cx="50" cy="50" r="12" fill="#ffd60a"/></svg>',
+"gaadi":'<svg class="bigicon" viewBox="0 0 100 100"><rect x="14" y="48" width="72" height="22" rx="8" fill="#e85d04"/><path d="M28 48 l10 -16 h28 l10 16" fill="#ffb703"/><circle cx="32" cy="72" r="9" fill="#2b2118"/><circle cx="68" cy="72" r="9" fill="#2b2118"/></svg>',
+"kitaab":'<svg class="bigicon" viewBox="0 0 100 100"><rect x="24" y="20" width="52" height="62" rx="5" fill="#7b5ea7"/><rect x="32" y="30" width="36" height="6" fill="#fff"/><rect x="32" y="42" width="36" height="6" fill="#fff" opacity=".7"/><rect x="32" y="54" width="24" height="6" fill="#fff" opacity=".5"/></svg>',
+"ghar":'<svg class="bigicon" viewBox="0 0 100 100"><path d="M16 50 L50 20 L84 50" stroke="#e85d04" stroke-width="8" fill="none"/><rect x="28" y="48" width="44" height="36" fill="#ffe3ae"/><rect x="43" y="62" width="14" height="22" fill="#b44a02"/></svg>'
+};
+var QUIZWORDS=[
+["चम्मच","chammach","spoon"],["गिलास","gilaas","glass"],["आम","aam","mango"],["केला","kela","banana"],["सेब","seb","apple"],
+["कुत्ता","kutta","dog"],["बिल्ली","billi","cat"],["चिड़िया","chidiya","bird"],["गेंद","gend","ball"],["पेड़","ped","tree"],
+["फूल","phool","flower"],["गाड़ी","gaadi","car"],["किताब","kitaab","book"],["घर","ghar","home"]
+];
+var g3={round:0,score:0,total:5,answer:null,locked:false};
+function g3Next(){
+  if(g3.round>=g3.total){
+    $("g3Prompt").textContent="Quiz khatm! Score: "+g3.score+" / "+g3.total+(g3.score>=3?" — Shabash!":" — Phir try karo!");
+    $("g3Options").innerHTML="";$("g3Icon").innerHTML="";
+    if(g3.score>=3){gameWon()}else{sndWrong()}
+    return;
+  }
+  g3.locked=false;
+  g3.answer=pick(QUIZWORDS);
+  var opts=[g3.answer];
+  while(opts.length<4){var w=pick(QUIZWORDS);if(opts.indexOf(w)<0)opts.push(w)}
+  shuffle(opts);
+  $("g3Score").textContent="Score: "+g3.score+" / "+g3.round+" · Round "+(g3.round+1)+" / "+g3.total;
+  $("g3Icon").innerHTML=ICONS[g3.answer[1]]||"";
+  $("g3Prompt").textContent="Ye kya hai? Sahi Hindi shabd chuno!";
+  var html="";
+  opts.forEach(function(w){html+='<button class="optbtn" type="button" data-g3="'+w[1]+'">'+w[0]+'<br><small>'+w[1]+'</small></button>'});
+  $("g3Options").innerHTML=html;
+  document.querySelectorAll("[data-g3]").forEach(function(b){b.addEventListener("click",function(){
+    if(g3.locked)return;g3.locked=true;
+    var ok=b.getAttribute("data-g3")===g3.answer[1];
+    b.classList.add(ok?"correct":"wrong");
+    if(ok){g3.score++;sndCorrect();speakHindi(g3.answer[0],null);$("g3Prompt").textContent="Sahi! Ye "+g3.answer[0]+" hai ("+g3.answer[2]+")"}else{sndWrong();$("g3Prompt").textContent="Koi baat nahi! Ye "+g3.answer[0]+" hai ("+g3.answer[2]+")"}
+    g3.round++;
+    setTimeout(g3Next,1400);
+  })});
+}
+$("g3Start").addEventListener("click",function(){g3={round:0,score:0,total:5,answer:null,locked:false};sndPop();g3Next()});
 
 /* Rhymes + missions */
 var rh="";RHYMES.forEach(function(r){rh+='<div class="rhyme"><h3>'+r.t+'</h3><p class="dev">'+r.d.replace(/\n/g,"<br>")+'</p><p class="rom">'+r.r.replace(/\n/g,"<br>")+'</p></div>'});
@@ -349,6 +689,8 @@ $("rhymeGrid").innerHTML=rh;
 var mh="";MISSIONS.forEach(function(m){mh+="<li>"+m+"</li>"});$("missionList").innerHTML=mh;
 
 renderDays();
+drawStars();
+checkBadges();
 </script>
 </body>
 </html>
