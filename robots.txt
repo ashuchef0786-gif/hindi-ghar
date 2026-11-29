@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ashuchef0786-gif.github.io/hindi-ghar/sitemap.xml
