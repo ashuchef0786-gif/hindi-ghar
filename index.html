@@ -391,7 +391,7 @@ function sndCorrect(){tone(880,0.14,"sine",0,0.16);tone(1318,0.2,"sine",0.1,0.16
 function sndWrong(){tone(220,0.22,"triangle",0,0.12)}
 function sndWin(){[523,659,784,1046].forEach(function(f,i){tone(f,0.22,"sine",i*0.11,0.16)})}
 function drawMute(){$("muteBtn").textContent=muted()?"Sound: Off":"Sound: On";$("muteBtn").setAttribute("aria-pressed",muted()?"true":"false")}
-$("muteBtn").addEventListener("click",function(){lsSet("bh_muted",!muted());drawMute();sndPop()});
+$("muteBtn").addEventListener("click",function(){lsSet("bh_muted",!muted());drawMute();if(muted()){stopClip();if("speechSynthesis" in window){try{speechSynthesis.cancel()}catch(e){}}}sndPop()});
 drawMute();
 
 /* Confetti (canvas, no library) */
@@ -450,17 +450,23 @@ function drawBadges(have){
 }
 function gameWon(){
   lsSet("bh_gameWins",lsGet("bh_gameWins",0)+1);
-  awardStars(5);sndWin();confettiBurst();mithuSay(true);
+  awardStars(5);sndWin();confettiBurst();mithuSay(true,true);
 }
 
 /* Mithu praise */
 var PRAISE=["Shabash! Tum bahut accha kar rahe ho!","Bahut badhiya! Ek aur shabd seekho!","Wah! Tumhari Hindi chamak rahi hai!","Khelte khelte seekhna sabse mazedaar hai!","Dadi ko ye shabd sunana, wo khush hongi!","Tum Hindi Hero ban rahe ho!"];
+var PRAISE_HI=["शाबाश! तुम बहुत अच्छा कर रहे हो!","बहुत बढ़िया! एक और शब्द सीखो!","वाह! तुम्हारी हिंदी चमक रही है!","खेलते खेलते सीखना सबसे मज़ेदार है!","दादी को ये शब्द सुनाना, वो खुश होंगी!","तुम हिंदी हीरो बन रहे हो!"];
+var mithuSpoken="नमस्ते! मैं मीठू हूँ। आज हिंदी खेलें?";
 var praiseIx=0;
-function mithuSay(win){
+function mithuSay(win,speakIt){
   praiseIx=(praiseIx+1)%PRAISE.length;
   $("mithuLine").textContent=win?"Jeet gaye! Shabash, shabash!":PRAISE[praiseIx];
+  mithuSpoken=win?"जीत गए! शाबाश, शाबाश!":PRAISE_HI[praiseIx];
+  if(speakIt){speakHindi(mithuSpoken,null)}
 }
 setInterval(function(){mithuSay(false)},7000);
+var speechEl=document.querySelector(".speech");
+if(speechEl){speechEl.style.cursor="pointer";speechEl.title="Tap to hear Mithu";speechEl.addEventListener("click",function(){speakHindi(mithuSpoken,null)})}
 
 /* Days */
 function renderDays(){
@@ -468,7 +474,7 @@ function renderDays(){
   DAYS.forEach(function(d,i){
     var n=i+1,isDone=done.indexOf(n)>=0;
     html+='<article class="day'+(isDone?" done":"")+'"><h3>Day '+n+': '+d.t+'</h3><div class="words">';
-    d.w.forEach(function(w){html+='<span class="word"><b>'+w[0]+'</b> · '+w[1]+' · '+w[2]+'</span>'});
+    d.w.forEach(function(w){html+='<span class="word" data-say="'+w[0]+'" title="Sunao" style="cursor:pointer"><b>'+w[0]+'</b> · '+w[1]+' · '+w[2]+'</span>'});
     html+='</div><div class="mission"><strong>Home mission:</strong> '+d.m+'</div>';
     html+='<div class="mission"><strong>Grandparent call:</strong> '+d.c+'</div>';
     html+='<p><strong>Story prompt:</strong> '+d.s+'</p>';
@@ -483,8 +489,9 @@ function renderDays(){
   document.querySelectorAll("[data-day]").forEach(function(b){b.addEventListener("click",function(){
     var n=parseInt(b.getAttribute("data-day"),10);var d=loadDone();var ix=d.indexOf(n);
     if(ix>=0){d.splice(ix,1);saveDone(d);renderDays()}
-    else{d.push(n);saveDone(d);renderDays();awardStars(3);sndCorrect();confettiBurst();mithuSay(false)}
+    else{d.push(n);saveDone(d);renderDays();awardStars(3);sndCorrect();confettiBurst();mithuSay(false);speakHindi("शाबाश! दिन पूरा हो गया!",null)}
   })});
+  document.querySelectorAll("#days [data-say]").forEach(function(el){el.addEventListener("click",function(){speakHindi(el.getAttribute("data-say"),null);bumpCardTaps()})});
 }
 $("resetBtn").addEventListener("click",function(){if(confirm("Reset all 30-day progress on this device? Stars and badges stay.")){localStorage.removeItem("bh_done");renderDays();checkBadges()}});
 
@@ -493,7 +500,7 @@ var total=600,left=600,timerId=null;
 function fmt(s){var m=Math.floor(s/60),ss=s%60;return m+":"+(ss<10?"0":"")+ss}
 function phaseFor(elapsed){if(elapsed<180)return["Words time — say today's 5 words","Point, touch, repeat each word together."];if(elapsed<420)return["Home mission time","Use the words in your kitchen or home."];return["Story / call time","Tell a tiny story, or use the words with grandparents."]}
 function drawTimer(){$("clock").textContent=fmt(left);var el=total-left;if(left===total){$("phaseLabel").textContent="Ready when you are";$("phaseHint").textContent="Words (3 min) → Home mission (4 min) → Story / call (3 min)";return}if(left<=0){$("phaseLabel").textContent="Ho gaya! Well done";$("phaseHint").textContent="Mark today done in the routine above.";return}var p=phaseFor(el);$("phaseLabel").textContent=p[0];$("phaseHint").textContent=p[1]}
-$("timerStart").addEventListener("click",function(){if(timerId)return;sndPop();timerId=setInterval(function(){if(left>0){left--;drawTimer()}if(left<=0){clearInterval(timerId);timerId=null;drawTimer();lsSet("bh_stories",lsGet("bh_stories",0)+1);awardStars(2);sndWin();confettiBurst()}},1000)});
+$("timerStart").addEventListener("click",function(){if(timerId)return;sndPop();timerId=setInterval(function(){if(left>0){left--;drawTimer()}if(left<=0){clearInterval(timerId);timerId=null;drawTimer();lsSet("bh_stories",lsGet("bh_stories",0)+1);awardStars(2);sndWin();confettiBurst();speakHindi("हो गया! बहुत बढ़िया!",null)}},1000)});
 $("timerPause").addEventListener("click",function(){if(timerId){clearInterval(timerId);timerId=null}});
 $("timerReset").addEventListener("click",function(){if(timerId){clearInterval(timerId);timerId=null}left=total;drawTimer()});
 drawTimer();
@@ -505,14 +512,76 @@ function hindiVoice(){
   var voices=speechSynthesis.getVoices()||[];
   return voices.filter(function(v){return (v.lang||"").toLowerCase().indexOf("hi")===0})[0]||null;
 }
-function speakHindi(text,msgEl){
-  var msg=msgEl||$("voiceMsg");
+var CLIPS={"नमस्ते":"audio/w001.mp3","शुक्रिया":"audio/w002.mp3","कैसे हो?":"audio/w003.mp3","मैं ठीक हूँ":"audio/w004.mp3","फिर मिलेंगे":"audio/w005.mp3","मम्मी":"audio/w006.mp3","पापा":"audio/w007.mp3","दादी":"audio/w008.mp3","दादा":"audio/w009.mp3","भाई / बहन":"audio/w010.mp3","चम्मच":"audio/w011.mp3","गिलास":"audio/w012.mp3","थाली":"audio/w013.mp3","पानी":"audio/w014.mp3","दूध":"audio/w015.mp3","आम":"audio/w016.mp3","केला":"audio/w017.mp3","सेब":"audio/w018.mp3","अंगूर":"audio/w019.mp3","संतरा":"audio/w020.mp3","लाल":"audio/w021.mp3","हरा":"audio/w022.mp3","पीला":"audio/w023.mp3","नीला":"audio/w024.mp3","गुलाबी":"audio/w025.mp3","एक":"audio/w026.mp3","दो":"audio/w027.mp3","तीन":"audio/w028.mp3","चार":"audio/w029.mp3","पाँच":"audio/w030.mp3","रसोई":"audio/w031.mp3","कमरा":"audio/w032.mp3","दरवाज़ा":"audio/w033.mp3","खिड़की":"audio/w034.mp3","बिस्तर":"audio/w035.mp3","हाथ":"audio/w036.mp3","पैर":"audio/w037.mp3","आँख":"audio/w038.mp3","नाक":"audio/w039.mp3","कान":"audio/w040.mp3","खुश":"audio/w041.mp3","उदास":"audio/w042.mp3","थका हुआ":"audio/w043.mp3","भूखा":"audio/w044.mp3","आओ":"audio/w046.mp3","जाओ":"audio/w047.mp3","बैठो":"audio/w048.mp3","खाओ":"audio/w049.mp3","पियो":"audio/w050.mp3","बारिश":"audio/w051.mp3","धूप":"audio/w052.mp3","हवा":"audio/w053.mp3","बादल":"audio/w054.mp3","ठंडा":"audio/w055.mp3","कुत्ता":"audio/w056.mp3","बिल्ली":"audio/w057.mp3","चिड़िया":"audio/w058.mp3","गाय":"audio/w059.mp3","हाथी":"audio/w060.mp3","कमीज़":"audio/w061.mp3","पैंट":"audio/w062.mp3","जूते":"audio/w063.mp3","टोपी":"audio/w064.mp3","मोज़े":"audio/w065.mp3","किताब":"audio/w066.mp3","कलम":"audio/w067.mp3","बैग":"audio/w068.mp3","कुर्सी":"audio/w069.mp3","मेज़":"audio/w070.mp3","धोओ":"audio/w071.mp3","काटो":"audio/w072.mp3","मिलाओ":"audio/w073.mp3","पकाओ":"audio/w074.mp3","चखो":"audio/w075.mp3","आलू":"audio/w076.mp3","टमाटर":"audio/w077.mp3","गाजर":"audio/w078.mp3","मटर":"audio/w079.mp3","प्याज़":"audio/w080.mp3","छह":"audio/w081.mp3","सात":"audio/w082.mp3","आठ":"audio/w083.mp3","नौ":"audio/w084.mp3","दस":"audio/w085.mp3","उठो":"audio/w086.mp3","नहाओ":"audio/w087.mp3","खाना खाओ":"audio/w088.mp3","तैयार हो जाओ":"audio/w089.mp3","चलो":"audio/w090.mp3","कृपया":"audio/w091.mp3","माफ़ कीजिए":"audio/w092.mp3","धन्यवाद":"audio/w093.mp3","कोई बात नहीं":"audio/w094.mp3","बहुत अच्छा":"audio/w095.mp3","गेंद":"audio/w096.mp3","गुड़िया":"audio/w097.mp3","गाड़ी":"audio/w098.mp3","खेलो":"audio/w099.mp3","दौड़ो":"audio/w100.mp3","पेड़":"audio/w101.mp3","फूल":"audio/w102.mp3","पत्ता":"audio/w103.mp3","नदी":"audio/w104.mp3","पहाड़":"audio/w105.mp3","घर":"audio/w106.mp3","बाज़ार":"audio/w107.mp3","स्कूल":"audio/w108.mp3","पार्क":"audio/w109.mp3","रास्ता":"audio/w110.mp3","बड़ा":"audio/w111.mp3","छोटा":"audio/w112.mp3","गर्म":"audio/w113.mp3","तेज़":"audio/w114.mp3","देखो":"audio/w115.mp3","सुनो":"audio/w116.mp3","बोलो":"audio/w117.mp3","पढ़ो":"audio/w118.mp3","लिखो":"audio/w119.mp3","भूख लगी है":"audio/w120.mp3","प्यास लगी है":"audio/w121.mp3","और चाहिए":"audio/w122.mp3","बस, हो गया":"audio/w123.mp3","स्वादिष्ट":"audio/w124.mp3","गोल":"audio/w125.mp3","चौकोर":"audio/w126.mp3","लंबा":"audio/w127.mp3","आज":"audio/w128.mp3","कल":"audio/w129.mp3","सुबह":"audio/w130.mp3","शाम":"audio/w131.mp3","रात":"audio/w132.mp3","दादी माँ":"audio/w133.mp3","दादा जी":"audio/w134.mp3","कहानी":"audio/w135.mp3","प्यार":"audio/w136.mp3","याद आती है":"audio/w137.mp3","एक था":"audio/w138.mp3","फिर":"audio/w139.mp3","अचानक":"audio/w140.mp3","आख़िर में":"audio/w141.mp3","ख़त्म":"audio/w142.mp3","बधाई हो":"audio/w143.mp3","मैं कर सकता हूँ":"audio/w144.mp3","मैं कर सकती हूँ":"audio/w145.mp3","बहुत बढ़िया":"audio/w146.mp3","हमने कर लिया":"audio/w147.mp3","कटोरी":"audio/w148.mp3","चाय":"audio/w149.mp3","चीनी":"audio/w150.mp3","नमक":"audio/w151.mp3","चूल्हा":"audio/w152.mp3","फ्रिज":"audio/w153.mp3","पंखा":"audio/w154.mp3","दीवार":"audio/w155.mp3","छत":"audio/w156.mp3","सीढ़ी":"audio/w157.mp3","बगीचा":"audio/w158.mp3","भाई":"audio/w159.mp3","बहन":"audio/w160.mp3","बच्चा":"audio/w161.mp3","परिवार":"audio/w162.mp3","मौसी":"audio/w164.mp3","रोटी":"audio/w165.mp3","चावल":"audio/w166.mp3","दाल":"audio/w167.mp3","दही":"audio/w168.mp3","मक्खन":"audio/w169.mp3","अंडा":"audio/w170.mp3","खाना":"audio/w171.mp3","गुस्सा":"audio/w172.mp3","डरा हुआ":"audio/w173.mp3","उत्साहित":"audio/w174.mp3","शांत":"audio/w175.mp3","सोओ":"audio/w176.mp3","नमस्ते! मैं मीठू हूँ। आज हिंदी खेलें?":"audio/l01.mp3","शाबाश! तुम बहुत अच्छा कर रहे हो!":"audio/l02.mp3","बहुत बढ़िया! एक और शब्द सीखो!":"audio/l03.mp3","वाह! तुम्हारी हिंदी चमक रही है!":"audio/l04.mp3","खेलते खेलते सीखना सबसे मज़ेदार है!":"audio/l05.mp3","दादी को ये शब्द सुनाना, वो खुश होंगी!":"audio/l06.mp3","तुम हिंदी हीरो बन रहे हो!":"audio/l07.mp3","जीत गए! शाबाश, शाबाश!":"audio/l08.mp3","सही! शाबाश!":"audio/l09.mp3","कोई बात नहीं! फिर कोशिश करो!":"audio/l10.mp3","सुनो! कौनसा मतलब सही है?":"audio/l11.mp3","ये क्या है? सही हिंदी शब्द चुनो!":"audio/l12.mp3","जोड़ी मिल गई! शाबाश!":"audio/l13.mp3","सारी जोड़ियाँ मिल गईं! बहुत बढ़िया!":"audio/l14.mp3","हो गया! बहुत बढ़िया!":"audio/l15.mp3","आज का सरप्राइज़!":"audio/l16.mp3","शाबाश! दिन पूरा हो गया!":"audio/l17.mp3","मम्मी की रसोई में ख़ुशबू आई,":"audio/rh01.mp3","गरम रोटी थाली में आई।":"audio/rh02.mp3","चम्मच बोला, गिलास बोला,":"audio/rh03.mp3","खाना खाओ, सबने बोला!":"audio/rh04.mp3","दादी बैठी कुर्सी पर,":"audio/rh05.mp3","कहानी सुनाई प्यार से।":"audio/rh06.mp3","एक था राजा, एक थी रानी,":"audio/rh07.mp3","ख़त्म हुई मीठी कहानी।":"audio/rh08.mp3","बारिश आई, बादल छाए,":"audio/rh09.mp3","बच्चे नाचे, गीत गाए।":"audio/rh10.mp3","टिप टिप बूँदें गिरीं ज़मीन पर,":"audio/rh11.mp3","हरा भरा हुआ बगीचा घर।":"audio/rh12.mp3","चिड़िया उड़ी आसमान में,":"audio/rh13.mp3","पंख फैलाए हवा में।":"audio/rh14.mp3","दाना खाया, पानी पिया,":"audio/rh15.mp3","फिर लौटी अपने घर में।":"audio/rh16.mp3","हाथ धोओ, साबुन लगाओ,":"audio/rh17.mp3","फिर बैठकर खाना खाओ।":"audio/rh18.mp3","दाल, रोटी, सब्ज़ी खाओ,":"audio/rh19.mp3","खुश रहो और मुस्कराओ।":"audio/rh20.mp3","प्यासा":"audio/w045.mp3","मामा":"audio/w163.mp3"};
+var CLIP_PACK={"l01":1,"l02":3,"l03":3,"l04":2,"l05":3,"l06":4,"l07":3,"l08":5,"l09":4,"l10":4,"l11":3,"l12":6,"l13":5,"l14":2,"l15":6,"l16":2,"l17":1,"rh01":5,"rh02":6,"rh03":6,"rh04":4,"rh05":3,"rh06":5,"rh07":6,"rh08":1,"rh09":1,"rh10":6,"rh11":4,"rh12":2,"rh13":1,"rh14":5,"rh15":4,"rh16":2,"rh17":5,"rh18":3,"rh19":2,"rh20":2,"w001":4,"w002":2,"w003":2,"w004":2,"w005":1,"w006":2,"w007":2,"w008":5,"w009":5,"w010":4,"w011":1,"w012":2,"w013":2,"w014":5,"w015":3,"w016":5,"w017":4,"w018":3,"w019":3,"w020":2,"w021":5,"w022":3,"w023":4,"w024":4,"w025":4,"w026":6,"w027":5,"w028":6,"w029":2,"w030":6,"w031":2,"w032":3,"w033":6,"w034":1,"w035":1,"w036":2,"w037":4,"w038":5,"w039":6,"w040":3,"w041":1,"w042":1,"w043":2,"w044":6,"w045":1,"w046":4,"w047":2,"w048":3,"w049":5,"w050":2,"w051":4,"w052":5,"w053":6,"w054":5,"w055":5,"w056":3,"w057":4,"w058":3,"w059":3,"w060":1,"w061":2,"w062":4,"w063":2,"w064":5,"w065":5,"w066":6,"w067":3,"w068":4,"w069":1,"w070":4,"w071":2,"w072":6,"w073":3,"w074":5,"w075":1,"w076":6,"w077":1,"w078":4,"w079":2,"w080":4,"w081":3,"w082":6,"w083":3,"w084":4,"w085":2,"w086":5,"w087":2,"w088":3,"w089":5,"w090":2,"w091":4,"w092":5,"w093":1,"w094":6,"w095":1,"w096":6,"w097":6,"w098":6,"w099":5,"w100":3,"w101":6,"w102":5,"w103":1,"w104":3,"w105":4,"w106":6,"w107":1,"w108":1,"w109":6,"w110":2,"w111":5,"w112":2,"w113":1,"w114":1,"w115":5,"w116":3,"w117":2,"w118":6,"w119":1,"w120":3,"w121":3,"w122":3,"w123":5,"w124":5,"w125":2,"w126":5,"w127":3,"w128":4,"w129":1,"w130":3,"w131":5,"w132":6,"w133":3,"w134":5,"w135":1,"w136":2,"w137":6,"w138":4,"w139":6,"w140":4,"w141":3,"w142":3,"w143":4,"w144":1,"w145":6,"w146":4,"w147":1,"w148":6,"w149":4,"w150":4,"w151":6,"w152":4,"w153":1,"w154":2,"w155":6,"w156":5,"w157":3,"w158":2,"w159":4,"w160":1,"w161":5,"w162":3,"w163":5,"w164":1,"w165":4,"w166":2,"w167":5,"w168":3,"w169":4,"w170":6,"w171":1,"w172":6,"w173":1,"w174":6,"w175":1,"w176":1};
+var clipAudio=null;
+var clipUrl=null;
+var clipSeq=0;
+var packState={};
+function clipIdFromSrc(src){var m=/([^\/]+)\.mp3$/.exec(src||"");return m?m[1]:null}
+function stopClip(){clipSeq++;if(clipAudio){try{clipAudio.pause();clipAudio.currentTime=0}catch(e){}clipAudio=null}if(clipUrl){try{URL.revokeObjectURL(clipUrl)}catch(e){}clipUrl=null}}
+function loadPack(n,cb){
+  var st=packState[n];
+  if(st&&st.loaded){cb(true);return}
+  if(st&&st.loading){st.cbs.push(cb);return}
+  packState[n]={loading:true,loaded:false,cbs:[cb]};
+  var el=document.createElement("script");
+  el.src="audio-pack-"+n+".js";
+  el.async=true;
+  el.onload=function(){var cbs=packState[n].cbs;packState[n]={loading:false,loaded:true,cbs:[]};cbs.forEach(function(f){f(true)})};
+  el.onerror=function(){var cbs=packState[n].cbs;packState[n]={loading:false,loaded:false,cbs:[]};cbs.forEach(function(f){f(false)})};
+  document.head.appendChild(el);
+}
+function b64ToBlobUrl(b64){
+  var bin=atob(b64),len=bin.length,bytes=new Uint8Array(len);
+  for(var i=0;i<len;i++){bytes[i]=bin.charCodeAt(i)}
+  return URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+}
+function playClip(src,onend,onfail){
+  var id=clipIdFromSrc(src);
+  var pack=id?CLIP_PACK[id]:null;
+  stopClip();
+  if("speechSynthesis" in window){try{speechSynthesis.cancel()}catch(e){}}
+  if(!id||!pack){if(onfail){onfail()}else if(onend){onend()}return}
+  var seq=clipSeq;
+  loadPack(pack,function(ok){
+    if(seq!==clipSeq||muted()){return}
+    var b64=(window.BH_AUDIO||{})[id];
+    if(!ok||!b64){if(onfail){onfail()}else if(onend){onend()}return}
+    try{
+      clipUrl=b64ToBlobUrl(b64);
+      clipAudio=new Audio(clipUrl);
+      clipAudio.onended=function(){stopClip();if(onend)onend()};
+      clipAudio.onerror=function(){stopClip();if(onfail){onfail()}else if(onend){onend()}};
+      var p=clipAudio.play();
+      if(p&&p.catch){p.catch(function(){if(seq===clipSeq){stopClip();if(onfail){onfail()}else if(onend){onend()}}})}
+    }catch(e){stopClip();if(onfail){onfail()}else if(onend){onend()}}
+  });
+}
+function speakFallback(text,msg){
   if(!("speechSynthesis" in window)){if(msg)msg.textContent="Speech is not available in this browser. Please read the Roman Hindi aloud together: "+text;return false}
   var hi=hindiVoice();
-  var u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=0.85;
+  var u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=0.9;u.pitch=1.05;
   if(hi){u.voice=hi;if(msg)msg.textContent=""}else{if(msg)msg.textContent="No Hindi voice on this device — Roman Hindi is shown so you can say it aloud together."}
   speechSynthesis.cancel();speechSynthesis.speak(u);
   return !!hi;
+}
+function speakHindi(text,msgEl){
+  var msg=msgEl||$("voiceMsg");
+  if(muted())return false;
+  var src=CLIPS[text];
+  if(src){if(msg)msg.textContent="";playClip(src,null,function(){if(!muted())speakFallback(text,msg)});return true}
+  return speakFallback(text,msg);
+}
+function speakChain(texts){
+  var i=0;
+  function next(){
+    if(i>=texts.length||muted())return;
+    var t=texts[i++];
+    var src=CLIPS[t];
+    if(src){playClip(src,next,function(){speakFallback(t,null);setTimeout(next,1500)})}else{speakFallback(t,null);setTimeout(next,1500)}
+  }
+  next();
 }
 function renderFilters(){
   var html="";Object.keys(CARDS).forEach(function(c){html+='<button class="chip'+(c===currentCat?" active":"")+'" type="button" data-cat="'+c+'">'+c+'</button>'});
@@ -558,7 +627,7 @@ renderWeek();
 $("surpriseBtn").addEventListener("click",function(){
   var w=pick(allWords()),d=pick(DAYS);
   $("surpriseBox").innerHTML='<div class="wordbig">'+w[0]+'</div><p style="margin:4px 0"><strong>'+w[1]+'</strong> — '+w[2]+'</p><p style="margin:4px 0">Mission: '+d.m+'</p>';
-  sndPop();speakHindi(w[0],null);
+  sndPop();speakChain(["आज का सरप्राइज़!",w[0]]);
 });
 
 /* Game 1: Suno aur Chuno */
@@ -567,7 +636,7 @@ function g1Next(){
   if(g1.round>=g1.total){
     $("g1Prompt").textContent="Game khatm! Score: "+g1.score+" / "+g1.total+(g1.score>=3?" — Shabash!":" — Phir try karo!");
     $("g1Options").innerHTML="";
-    if(g1.score>=3){gameWon()}else{sndWrong()}
+    if(g1.score>=3){gameWon()}else{sndWrong();speakHindi("कोई बात नहीं! फिर कोशिश करो!",null)}
     return;
   }
   g1.locked=false;
@@ -577,10 +646,8 @@ function g1Next(){
   while(opts.length<4){var w=pick(words);if(opts.indexOf(w)<0)opts.push(w)}
   shuffle(opts);
   $("g1Score").textContent="Score: "+g1.score+" / "+g1.round+" · Round "+(g1.round+1)+" / "+g1.total;
-  var hasVoice=!!hindiVoice();
-  $("g1Prompt").textContent=hasVoice?"Suno… kaunsa matlab sahi hai?":"Shabd hai: "+g1.answer[1]+" — sahi matlab chuno!";
-  speakHindi(g1.answer[0],$("g1Prompt"));
-  if(!hasVoice){$("g1Prompt").textContent="Shabd hai: "+g1.answer[1]+" ("+g1.answer[0]+") — sahi matlab chuno!"}
+  $("g1Prompt").textContent="Suno… kaunsa matlab sahi hai?";
+  if(g1.round===0){speakChain(["सुनो! कौनसा मतलब सही है?",g1.answer[0]])}else{speakHindi(g1.answer[0],null)}
   var html="";
   opts.forEach(function(w){html+='<button class="optbtn" type="button" data-g1="'+w[2]+'">'+w[2]+'</button>'});
   $("g1Options").innerHTML=html;
@@ -588,7 +655,7 @@ function g1Next(){
     if(g1.locked)return;g1.locked=true;
     var ok=b.getAttribute("data-g1")===g1.answer[2];
     b.classList.add(ok?"correct":"wrong");
-    if(ok){g1.score++;sndCorrect();$("g1Prompt").textContent="Sahi! "+g1.answer[0]+" matlab "+g1.answer[2]}else{sndWrong();$("g1Prompt").textContent="Koi baat nahi! "+g1.answer[0]+" matlab "+g1.answer[2]}
+    if(ok){g1.score++;sndCorrect();speakHindi(g1.answer[0],null);$("g1Prompt").textContent="Sahi! "+g1.answer[0]+" matlab "+g1.answer[2]}else{sndWrong();speakHindi("कोई बात नहीं! फिर कोशिश करो!",null);$("g1Prompt").textContent="Koi baat nahi! "+g1.answer[0]+" matlab "+g1.answer[2]}
     g1.round++;
     setTimeout(g1Next,1300);
   })});
@@ -601,13 +668,13 @@ var g2={open:[],matched:0,moves:0,lock:false};
 function g2Start(){
   var words=shuffle(allWords().slice()).slice(0,6);
   var cards=[];
-  words.forEach(function(w,i){cards.push({id:i,label:w[0],kind:"hi"});cards.push({id:i,label:w[2],kind:"en"})});
+  words.forEach(function(w,i){cards.push({id:i,label:w[0],hi:w[0],kind:"hi"});cards.push({id:i,label:w[2],hi:w[0],kind:"en"})});
   shuffle(cards);
   g2={open:[],matched:0,moves:0,lock:false};
   $("g2Score").textContent="Moves: 0 · Jodiyan: 0 / 6";
   $("g2Prompt").textContent="Do cards kholo — Hindi shabd aur uska matlab milao!";
   var html="";
-  cards.forEach(function(c,i){html+='<button class="memcard" type="button" data-mem="'+i+'" data-id="'+c.id+'" data-label="'+c.label.replace(/"/g,"")+'">?</button>'});
+  cards.forEach(function(c,i){html+='<button class="memcard" type="button" data-mem="'+i+'" data-id="'+c.id+'" data-hi="'+c.hi+'" data-label="'+c.label.replace(/"/g,"")+'">?</button>'});
   $("g2Grid").innerHTML=html;
   document.querySelectorAll("[data-mem]").forEach(function(b){b.addEventListener("click",function(){
     if(g2.lock||b.classList.contains("open")||b.classList.contains("matched"))return;
@@ -618,9 +685,10 @@ function g2Start(){
       var a=g2.open[0],c=g2.open[1];
       if(a.getAttribute("data-id")===c.getAttribute("data-id")){
         a.classList.add("matched");c.classList.add("matched");g2.matched++;sndCorrect();
+        speakChain(["जोड़ी मिल गई! शाबाश!",a.getAttribute("data-hi")]);
         $("g2Prompt").textContent="Jodi mil gayi! Shabash!";
         g2.open=[];g2.lock=false;
-        if(g2.matched===6){$("g2Prompt").textContent="Saari jodiyan mil gayin! Moves: "+g2.moves;gameWon()}
+        if(g2.matched===6){$("g2Prompt").textContent="Saari jodiyan mil gayin! Moves: "+g2.moves;gameWon();setTimeout(function(){speakHindi("सारी जोड़ियाँ मिल गईं! बहुत बढ़िया!",null)},1800)}
       }else{
         sndWrong();$("g2Prompt").textContent="Phir try karo!";
         setTimeout(function(){a.classList.remove("open");c.classList.remove("open");a.textContent="?";c.textContent="?";g2.open=[];g2.lock=false},850);
@@ -658,7 +726,7 @@ function g3Next(){
   if(g3.round>=g3.total){
     $("g3Prompt").textContent="Quiz khatm! Score: "+g3.score+" / "+g3.total+(g3.score>=3?" — Shabash!":" — Phir try karo!");
     $("g3Options").innerHTML="";$("g3Icon").innerHTML="";
-    if(g3.score>=3){gameWon()}else{sndWrong()}
+    if(g3.score>=3){gameWon()}else{sndWrong();speakHindi("कोई बात नहीं! फिर कोशिश करो!",null)}
     return;
   }
   g3.locked=false;
@@ -676,16 +744,17 @@ function g3Next(){
     if(g3.locked)return;g3.locked=true;
     var ok=b.getAttribute("data-g3")===g3.answer[1];
     b.classList.add(ok?"correct":"wrong");
-    if(ok){g3.score++;sndCorrect();speakHindi(g3.answer[0],null);$("g3Prompt").textContent="Sahi! Ye "+g3.answer[0]+" hai ("+g3.answer[2]+")"}else{sndWrong();$("g3Prompt").textContent="Koi baat nahi! Ye "+g3.answer[0]+" hai ("+g3.answer[2]+")"}
+    if(ok){g3.score++;sndCorrect();speakChain(["सही! शाबाश!",g3.answer[0]]);$("g3Prompt").textContent="Sahi! Ye "+g3.answer[0]+" hai ("+g3.answer[2]+")"}else{sndWrong();speakHindi(g3.answer[0],null);$("g3Prompt").textContent="Koi baat nahi! Ye "+g3.answer[0]+" hai ("+g3.answer[2]+")"}
     g3.round++;
     setTimeout(g3Next,1400);
   })});
 }
-$("g3Start").addEventListener("click",function(){g3={round:0,score:0,total:5,answer:null,locked:false};sndPop();g3Next()});
+$("g3Start").addEventListener("click",function(){g3={round:0,score:0,total:5,answer:null,locked:false};sndPop();g3Next();speakHindi("ये क्या है? सही हिंदी शब्द चुनो!",null)});
 
 /* Rhymes + missions */
-var rh="";RHYMES.forEach(function(r){rh+='<div class="rhyme"><h3>'+r.t+'</h3><p class="dev">'+r.d.replace(/\n/g,"<br>")+'</p><p class="rom">'+r.r.replace(/\n/g,"<br>")+'</p></div>'});
+var rh="";RHYMES.forEach(function(r,i){rh+='<div class="rhyme"><h3>'+r.t+'</h3><p class="dev">'+r.d.replace(/\n/g,"<br>")+'</p><p class="rom">'+r.r.replace(/\n/g,"<br>")+'</p><button class="btn small green no-print" type="button" data-rhyme="'+i+'">Sunao</button></div>'});
 $("rhymeGrid").innerHTML=rh;
+document.querySelectorAll("[data-rhyme]").forEach(function(b){b.addEventListener("click",function(){var r=RHYMES[parseInt(b.getAttribute("data-rhyme"),10)];var lines=r.d.split("\n").map(function(x){return x.trim()}).filter(function(x){return x.length>0});speakChain(lines)})});
 var mh="";MISSIONS.forEach(function(m){mh+="<li>"+m+"</li>"});$("missionList").innerHTML=mh;
 
 renderDays();
